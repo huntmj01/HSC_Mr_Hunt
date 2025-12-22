@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+	<!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	
+	<!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+<title>Create Account</title>
+<style>
+		body{
+            background-color:rgb(1, 4, 0);
+        }
+</style>
+</head>
+<body>
+
+	<!-- Navbar -->
+	<nav class="navbar navbar-expanded-lg navbar-dark bg-dark">
+		<div class="container">
+			<a class="navbar-brand" href="#">Armedpingu Studios</a>
+			
+	<!-- Navbar Menu -->	
+    <ul class="navbar-nav d-flex flex-row">
+      <li class="nav-item">
+        <a class="nav-link mx-3" href="email.html">Account (Current)</a>
+      </li>
+	  <li class="nav-item">
+        <a class="nav-link mx-1 " href="index.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link mx-1" href="about.html">About</a>
+      </li>
+	  <li class="nav-item">
+		<a class="nav-link mx-1" href="downloads.html">Downloads</a>
+	  </li>
+	  <li class="nav-item">
+		<a class="nav-link mx-1" href="mailto:">Contact</a>
+	  </li>
+	  <li class="nav-item">
+				<a class="nav-link mx-1" href="extra.html">Extra</a>
+	  </li>
+    </ul>
+		</div>
+	</nav>
+
+<div class="m-0 text-center text-white">
+<br>
+<h1>Create Account</h1>
+
+<form action="#" method="POST">
+	<fieldset>
+		<legend>Please fill out this form</legend>
+		<br/>
+		<br/>
+		<label for="search">Search:</label>
+		<input type="text" placeholder="Search..">
+		<br/>
+		<br/>
+		<label for="name">Name:</label>
+		<input type="text" name="name" size="30" maxlength="50" required> </input>
+		
+		<br/>
+		<br/>
+		
+		<label for="email">Account</label>
+		<input type="email" name="email" size="30"></input>
+		
+		<br/>
+		<br/>
+		
+		<label>Password:</label>
+		<input type="password" name="password" size="30" maxlength="20"></input>
+		
+		<br/>
+		<br/>
+		
+		<label for="birthday">Birthday:</label>
+		<input type="date" name="birthday">
+		
+		<br/>
+		<br/>
+		<label>Message: <textarea name="message" cols="40" rows="4" maxlength="500"></textarea></label>
+		
+		<br/>
+		<br/>
+		
+		<label>Who are you?</label>
+		<br/>
+		<input type="radio" name="who_are_you" value="client" checked="checked" /> Client
+		<input type="radio" name="who_are_you" value="student" /> Student
+		<input type="radio" name="who_are_you" value="Creator" /> Creator
+		<input type="radio" name="who_are_you" value="other" /> Other
+		
+		<br/>
+		<br/>
+		
+		<label>Have You Used This Site Before?</label>
+		<select name="contacting_me">
+			<option value="Yes">Yes</option>
+			<option value="No">No</option>
+		</select>
+		
+		<br/>
+		<br/>
+		
+		<label for="interests">Have you contacted us before?</label>
+		<select name="interests" multiple size="1">
+			<option value="yes">Yes</option>
+			<option value="maybe">Maybe?</option>
+			<option value="no">No</option>
+		</select>
+
+		<br/>
+		<br/>
+		
+		<label>Sign me up for emails</label>
+		<input type="checkbox" name="subscribe" value="subscribe"/>
+		
+		<br/>
+		<br/>
+		
+		<label>
+			Attachment (Optional)
+			<br/>
+			<input type="file" name="attachment" />
+		</label>
+		
+		<br/>
+		<br/>
+				
+		<label for="reset">Your Contact Website (Optional)</label>
+		<input type="url" name="reset">
+		
+		<br/>
+		<br/>
+
+		<input type="image" src="submit.jpg" alt="Submit" width="180" height="50">
+
+		<input type="hidden" name="invisible" value="7392">
+
+		</fieldset>
+		
+</form>
+<!-- Footer -->
+			<footer class="py-5 bg-dark">
+				<div>
+					<p class="m-0 text-center text-white">
+					Copyright &copy; Armedpingu Studios 2025
+					</p>
+				</div>
+			</footer>
+	</div>
+		<!-- Option 1: Bootstrap Bundle with Popper -->
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+</body>
+</html>
