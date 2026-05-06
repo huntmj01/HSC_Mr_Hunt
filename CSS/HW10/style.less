@@ -1,0 +1,89 @@
+// Variables
+@base-font-size: 16px;
+@scale-factor: 1.25; // Scaling factor for font size
+@text-shadow-color: #000;
+@text-indent: 20px;
+@line-height: 1.4;
+@letter-spacing: 0.05em;
+@word-spacing: 0.1em;
+@first-letter-size: 200%;
+@active-bg-color: orange;
+@focus-bg-color: darkred;
+
+// Mixins
+.text-styling() {
+  text-indent: @text-indent;
+  line-height: @line-height;
+  letter-spacing: @letter-spacing;
+  word-spacing: @word-spacing;
+}
+
+// Mathematical operation: Calculate scaled font size
+@scaled-font-size: @base-font-size * @scale-factor;
+
+// Styles
+h3 {
+  text-shadow: 1px 1px 0 @text-shadow-color;
+  font-size: @scaled-font-size; // Dynamically scaled font size
+}
+
+p {
+  .text-styling();
+
+  &:first-letter {
+    font-size: @first-letter-size;
+  }
+
+  &:first-line {
+    font-weight: bold;
+  }
+
+  &[attr] {
+    font-size: 40px;
+  }
+
+  &.class1 {
+    color: green;
+  }
+
+  &.class5 {
+    color: blue;
+  }
+
+  &[attr^="a"] {
+    color: purple;
+  }
+
+  &[attr*="ana"],
+  &[attr*="nan"] {
+    color: pink;
+  }
+
+  &[attr$="ape"] {
+    color: violet;
+  }
+}
+
+.sub-header {
+  text-align: right;
+}
+
+a {
+  color: red;
+
+  &:visited {
+    color: green;
+  }
+
+  &:hover {
+    color: purple;
+  }
+}
+
+button:active {
+  background-color: @active-bg-color;
+}
+
+input:focus {
+  background-color: @focus-bg-color;
+}

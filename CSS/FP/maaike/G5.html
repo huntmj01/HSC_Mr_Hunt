@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Final Maze - Brain Beats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 class="title">Final Maze</h1>
+<p class="subtitle">Click the clue coordinates in the right order to make a design.</p>
+
+<div id="clueDisplay" class="clue-box"></div>
+
+<div id="finalGrid" class="final-grid"></div>
+
+<p id="finalMessage"></p>
+
+<button id="goHomeBtn" class="home-btn" href="index.html">Go Home</button>
+
+<div id="winImage" class="hidden">
+    <img src="End.png" alt="You Win!" class="win-pic">
+</div>
+
+<div class="music-player">
+    <audio id="bg-music" autoplay loop>
+        <source src="M5.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const clueKeys = Object.keys(localStorage)
+        .filter(key => key.startsWith("clue"));
+
+    clueKeys.sort((a, b) => {
+        const [prefixA, numA] = a.split("_");
+        const [prefixB, numB] = b.split("_");
+
+        const gameA = Number(prefixA.replace("clue", ""));
+        const gameB = Number(prefixB.replace("clue", ""));
+
+        const clueA = Number(numA);
+        const clueB = Number(numB);
+
+        return gameA - gameB || clueA - clueB;
+    });
+
+    let clues = clueKeys.map(key => localStorage.getItem(key));
+
+    clues = clues.filter(c => c && c.trim() !== "");
+
+    const clueDisplay = document.getElementById("clueDisplay");
+    clueDisplay.innerHTML = clues
+        .map((clue, i) => `<span class="clue-item" id="clue-${i}">${clue}</span>`)
+        .join("  |  ");
+
+    function parseCoord(coord) {
+        const match = coord.toUpperCase().match(/^R([1-8])C([1-8])$/);
+        if (!match) return null;
+
+        const row = parseInt(match[1]) - 1;
+        const col = parseInt(match[2]) - 1;
+
+        return row * 8 + col;
+    }
+
+    const path = clues.map(parseCoord);
+
+    if (path.includes(null)) {
+        console.warn("Invalid clue detected:", clues[path.indexOf(null)]);
+    }
+
+    if (path.length === 0) {
+        document.getElementById("finalMessage").textContent =
+            "No valid clues found. Replay the games to unlock clues.";
+        return;
+    }
+
+    const grid = document.getElementById("finalGrid");
+
+    for (let i = 0; i < 64; i++) {
+        const cell = document.createElement("div");
+        cell.classList.add("final-cell");
+        cell.dataset.index = i;
+        grid.appendChild(cell);
+    }
+
+    let step = 0;
+
+    document.querySelectorAll(".final-cell").forEach(cell => {
+        cell.onclick = () => {
+            const index = parseInt(cell.dataset.index);
+
+            if (index === path[step]) {
+                cell.classList.add("correct");
+
+                const clueElement = document.getElementById(`clue-${step}`);
+                if (clueElement) {
+                    clueElement.style.textDecoration = "line-through";
+                    clueElement.style.opacity = "0.5";
+                }
+
+                step++;
+
+                if (step === path.length) {
+                    document.getElementById("finalMessage").textContent =
+                        "You completed the maze! Congratulations!";
+
+                    setTimeout(() => {
+                        document.getElementById("winImage").classList.remove("hidden");
+                    }, 2500);
+                }
+
+            } else {
+                cell.classList.add("wrong");
+                setTimeout(() => cell.classList.remove("wrong"), 300);
+            }
+        };
+    });
+
+    document.getElementById("goHomeBtn").onclick = () => {
+        window.location.href = "index.html";
+    };
+
+});
+</script>
+
+
+<footer>
+    <p>@ 2026 Student</p>
+</footer>
+
+</body>
+</html>

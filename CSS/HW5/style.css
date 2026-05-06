@@ -1,0 +1,36 @@
+	
+div {
+	height: 300px;
+	width: 400px;
+	background-color: gray;
+}
+
+#s1 {
+	height: 75%;
+	width: 75%;
+	background-color: lightgreen;
+}
+
+p {
+	min-width: 850px;
+	max-width: 1050px;
+	min-height: 50px;
+	max-height: 60px;
+	overflow: hidden;
+}
+
+h2 {
+	border-width: thick;
+	border-style: dashed;
+	border-color: red;
+	padding: 10px;
+	margin: 10px;
+}
+
+li {
+	display: inline;
+}
+
+#s3 {
+	visibility: hidden;
+}

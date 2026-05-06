@@ -1,0 +1,48 @@
+ol {
+	list-style-type: lower-roman;
+}
+
+ul {
+	list-style-image: url("sunglasses_small.png");
+	list-style-position: inside;
+}
+
+table {
+  font-family: arial, sans-serif;
+  border-collapse: seperate;
+  border-spacing: 10px;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+	background-color: lightblue;
+}
+
+tr:hover {
+	background-color: aqua;
+}
+
+fieldset {
+	width: 350px;
+	border: 1px solid #dcdcdc;
+	border-radius: 10px;
+	padding: 20px;
+}
+
+legend {
+	background-color:#efefef;
+	border: 1px solid #dcdcdc;
+	padding: 10px 20px;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+#personal {
+	text-align: right;
+}

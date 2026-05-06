@@ -1,0 +1,21 @@
+body {
+	background-color: rgb(200,200,200);
+}
+
+h2 {
+	color: DarkCyan;
+}
+
+h3 {
+	color: white;
+	background-color: #ee3e80;
+	opacity: .8;
+}
+
+p {
+	color: rgb(100,100,90);
+}
+
+ul {
+	background-color: hsla(0,100%,100%,.75)
+}

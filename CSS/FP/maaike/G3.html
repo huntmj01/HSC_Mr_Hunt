@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Riddle Game - Brain Beats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+    </ul>
+</nav>
+
+<h1 class="title">Riddle Puzzle</h1>
+<p class="subtitle" id="riddleText">Loading riddle...</p>
+
+<div class="riddle-buttons">
+    <button class="riddle-btn" data-answer="A">A</button>
+    <button class="riddle-btn" data-answer="B">B</button>
+    <button class="riddle-btn" data-answer="C">C</button>
+    <button class="riddle-btn" data-answer="D">D</button>
+</div>
+
+<p id="riddleMessage"></p>
+
+<div id="clueBox" class="clue-box hidden">
+    <h2>Clue Unlocked!</h2>
+    <p id="clueText"></p>
+    <button id="goHomeBtn" class="home-btn">Go Home</button>
+</div>
+
+<div class="music-player">
+    <audio id="bg-music" autoplay loop>
+        <source src="CEREMONY.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const riddles = [
+        {
+            text: "I speak without a mouth and hear without ears. What am I?",
+            correct: "B",
+            options: {
+                A: "A shadow",
+                B: "An echo",
+                C: "A cloud",
+                D: "A whisper"
+            }
+        },
+        {
+            text: "What has keys but can't open locks?",
+            correct: "C",
+            options: {
+                A: "A map",
+                B: "A clock",
+                C: "A piano",
+                D: "A river"
+            }
+        },
+        {
+            text: "What gets wetter the more it dries?",
+            correct: "A",
+            options: {
+                A: "A towel",
+                B: "A sponge",
+                C: "A leaf",
+                D: "A cloud"
+            }
+        }
+    ];
+
+    let current = 0;
+
+    function loadRiddle() {
+        const r = riddles[current];
+        document.getElementById("riddleText").textContent = r.text;
+
+        document.querySelector('[data-answer="A"]').textContent = "A: " + r.options.A;
+        document.querySelector('[data-answer="B"]').textContent = "B: " + r.options.B;
+        document.querySelector('[data-answer="C"]').textContent = "C: " + r.options.C;
+        document.querySelector('[data-answer="D"]').textContent = "D: " + r.options.D;
+    }
+    document.querySelectorAll(".riddle-btn").forEach(btn => {
+        btn.onclick = () => {
+            const r = riddles[current];
+
+            if (btn.dataset.answer === r.correct) {
+                current++;
+
+                if (current === riddles.length) {
+                    unlockClue();
+                } else {
+                    document.getElementById("riddleMessage").textContent = "Correct!";
+                    setTimeout(() => {
+                        document.getElementById("riddleMessage").textContent = "";
+                        loadRiddle();
+                    }, 800);
+                }
+            } else {
+                document.getElementById("riddleMessage").textContent = "Wrong answer!";
+            }
+        };
+    });
+
+    loadRiddle();
+
+function unlockClue() {
+
+    localStorage.setItem("clue3_1", "R5C2");
+    localStorage.setItem("clue3_2", "R5C3");
+    localStorage.setItem("clue3_3", "R5C4");
+    localStorage.setItem("clue3_4", "R5C5");
+    localStorage.setItem("clue3_5", "R5C6");
+    localStorage.setItem("clue3_6", "R5C7");
+
+    localStorage.setItem("clue3_7", "R6C3");
+    localStorage.setItem("clue3_8", "R6C4");
+    localStorage.setItem("clue3_9", "R6C5");
+    localStorage.setItem("clue3_10", "R6C6");
+
+    document.getElementById("clueText").textContent = 
+        "Clues unlocked:\n" +
+        "Row 5 → Columns 2-7\n" +
+        "Row 6 → Columns 3-6";
+
+    document.getElementById("clueBox").classList.remove("hidden");
+}
+
+    document.getElementById("goHomeBtn").onclick = () => {
+    window.location.href = "index.html";
+};
+
+    function checkAllGamesComplete() {
+        const c1 = localStorage.getItem("clue1");
+        const c2 = localStorage.getItem("clue2");
+        const c3 = localStorage.getItem("clue3");
+        const c4 = localStorage.getItem("clue4");
+
+        if (c1 && c2 && c3 && c4) {
+            window.location.href = "G5.html";
+        } else {
+            window.location.href = "index.html";
+        }
+    }
+
+});
+</script>
+
+	<footer>
+		<p>@ Student 2026</p>
+	</footer>
+	</body>
+</html>

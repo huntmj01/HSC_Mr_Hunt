@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reaction Game - Brain Beats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+    </ul>
+</nav>
+
+<h1 class="reaction-title">Neon Memory Challenge</h1>
+<p class="reaction-subtitle">Watch the pattern. Repeat it to earn your clue.</p>
+
+<div class="simon-grid">
+    <div class="simon-btn" id="btn1"></div>
+    <div class="simon-btn" id="btn2"></div>
+    <div class="simon-btn" id="btn3"></div>
+    <div class="simon-btn" id="btn4"></div>
+</div>
+
+<p id="reactionResult"></p>
+
+<div id="clueBox" class="clue-box hidden">
+    <h2>Clue Unlocked!</h2>
+    <p id="clueText"></p>
+    <button id="goHomeBtn" class="home-btn">Go Home</button>
+</div>
+
+<script>
+const buttons = [
+    document.getElementById("btn1"),
+    document.getElementById("btn2"),
+    document.getElementById("btn3"),
+    document.getElementById("btn4")
+];
+
+let sequence = [];
+let playerIndex = 0;
+let round = 1;
+let gameActive = false;
+
+function flash(btn) {
+    btn.classList.add("active");
+    setTimeout(() => btn.classList.remove("active"), 300);
+}
+
+function playSequence() {
+    let i = 0;
+    const interval = setInterval(() => {
+        flash(buttons[sequence[i]]);
+        i++;
+        if (i >= sequence.length) clearInterval(interval);
+    }, 600);
+}
+
+function nextRound() {
+    gameActive = true;
+    sequence.push(Math.floor(Math.random() * 4));
+    playerIndex = 0;
+    playSequence();
+}
+
+function startCountdown() {
+    let countdown = 5;
+    const result = document.getElementById("reactionResult");
+
+    const timer = setInterval(() => {
+        result.textContent = "Game starts in " + countdown + "...";
+        countdown--;
+
+        if (countdown < 0) {
+            clearInterval(timer);
+            result.textContent = "Go!";
+            nextRound();
+        }
+    }, 1000);
+}
+
+buttons.forEach((btn, index) => {
+    btn.onclick = () => {
+        if (!gameActive) return;
+
+        flash(btn);
+
+        if (index === sequence[playerIndex]) {
+            playerIndex++;
+
+            if (playerIndex === sequence.length) {
+                round++;
+
+                if (round === 10) {
+                    unlockClue();
+                    gameActive = false;
+                } else {
+                    nextRound();
+                }
+            }
+        } else {
+            document.getElementById("reactionResult").textContent =
+                "Wrong! Restarting...";
+            gameActive = false;
+
+            setTimeout(() => {
+                sequence = [];
+                round = 1;
+                playerIndex = 0;
+
+                startCountdown(); 
+            }, 2000);
+        }
+    };
+});
+
+function unlockClue() {
+    
+	localStorage.setItem("clue2_1", "R3C1");
+	localStorage.setItem("clue2_2", "R3C2");
+	localStorage.setItem("clue2_3", "R3C3");
+	localStorage.setItem("clue2_4", "R3C4");
+	localStorage.setItem("clue2_5", "R3C5");
+	localStorage.setItem("clue2_6", "R3C6");
+	localStorage.setItem("clue2_7", "R3C7");
+	localStorage.setItem("clue2_8", "R3C8");
+
+	localStorage.setItem("clue2_9", "R4C1");
+	localStorage.setItem("clue2_10", "R4C2");
+	localStorage.setItem("clue2_11", "R4C3");
+	localStorage.setItem("clue2_12", "R4C4");
+	localStorage.setItem("clue2_13", "R4C5");
+	localStorage.setItem("clue2_14", "R4C6");
+	localStorage.setItem("clue2_15", "R4C7");
+	localStorage.setItem("clue2_16", "R4C8");
+	
+	document.getElementById("clueText").textContent =
+		"Clues unlocked:\n" +
+		"Row 3 → Columns 1-8\n" +
+		"Row 4 → Columns 1-8";
+
+    document.getElementById("clueBox").classList.remove("hidden");
+}
+
+document.getElementById("goHomeBtn").onclick = () => {
+    window.location.href = "index.html";
+};
+
+startCountdown();
+</script>
+
+<footer>
+    <p>@ Student 2026</p>
+</footer>
+
+</body>
+</html>

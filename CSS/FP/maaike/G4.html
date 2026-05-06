@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Word Scramble - Brain Beats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+    </ul>
+</nav>
+
+<h1 class="title">Word Scramble</h1>
+<p class="subtitle">Unscramble the word</p>
+
+<p id="scrambleWord" class="scramble-display">Loading...</p>
+
+<div class="scramble-input">
+    <input type="text" id="scrambleGuess" placeholder="Type your answer">
+    <button id="scrambleSubmit">Submit</button>
+</div>
+
+<p id="scrambleMessage"></p>
+
+<div id="clueBox" class="clue-box hidden">
+    <h2>Clue Unlocked!</h2>
+    <p id="clueText"></p>
+    <button id="goHomeBtn" class="home-btn" href="G5.html">Go to Final Game</button>
+</div>
+
+<div class="music-player">
+    <audio id="bg-music" autoplay loop>
+        <source src="THUNDEROUS.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+const words = ["SPACE", "FAMILY", "KINGDOM"];
+let current = 0;
+
+function scramble(word) {
+    return word.split("").sort(() => Math.random() - 0.5).join("");
+}
+
+function loadWord() {
+    const word = words[current];
+    document.getElementById("scrambleWord").textContent = scramble(word);
+}
+
+document.getElementById("scrambleSubmit").onclick = () => {
+    const guess = document.getElementById("scrambleGuess").value.toUpperCase();
+
+    if (guess === words[current]) {
+        current++;
+        document.getElementById("scrambleGuess").value = "";
+
+        if (current === words.length) {
+            unlockClue();
+        } else {
+            document.getElementById("scrambleMessage").textContent = "Correct!";
+            setTimeout(() => {
+                document.getElementById("scrambleMessage").textContent = "";
+                loadWord();
+            }, 800);
+        }
+    } else {
+        document.getElementById("scrambleMessage").textContent = "Try again!";
+    }
+};
+
+loadWord();
+
+function unlockClue() {
+	
+	localStorage.setItem("clue4_7", "R7C4")
+	localStorage.setItem("clue4_8", "R7C5")
+	
+	document.getElementById("clueText").textContent =
+		"Clues unlocked:\n" +
+		"Row 7 → Columns 4-5";
+
+    document.getElementById("clueBox").classList.remove("hidden");
+}
+
+document.getElementById("goHomeBtn").onclick = () => {
+
+    const hasGame1 = Object.keys(localStorage).some(k => k.startsWith("clue1_"));
+    const hasGame2 = Object.keys(localStorage).some(k => k.startsWith("clue2_"));
+    const hasGame3 = Object.keys(localStorage).some(k => k.startsWith("clue3_"));
+    const hasGame4 = Object.keys(localStorage).some(k => k.startsWith("clue4_"));
+
+    if (hasGame1 && hasGame2 && hasGame3 && hasGame4) {
+        window.location.href = "G5.html";
+    } else {
+        window.location.href = "index.html";
+    }
+};
+
+function checkAllGamesComplete() {
+    const c1 = localStorage.getItem("clue1");
+    const c2 = localStorage.getItem("clue2");
+    const c3 = localStorage.getItem("clue3");
+    const c4 = localStorage.getItem("clue4");
+
+    if (c1 && c2 && c3 && c4) {
+        window.location.href = "G5.html";
+    } else {
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+<footer>
+    <p>@ Student 2026</p>
+</footer>
+
+</body>
+</html>

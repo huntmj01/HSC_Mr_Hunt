@@ -1,0 +1,260 @@
+body {
+	background-color: rgb(200,200,200);
+	font-family: Georgia, Times, serif;
+}
+
+h1 {
+	text-transform: uppercase;
+	position: fixed;
+	top: 0px;
+	left: 0px;
+	padding: 10px;
+	margin: 0px;
+	width: 100%;
+	background-color: #efefef;
+	z-index: 10;
+}
+
+h2 {
+	color: DarkCyan;
+	border-width: thick;
+	border-style: dashed;
+	border-color: red;
+	padding: 10px;
+	margin: 10px;
+}
+
+h3 {
+	color: white;
+	background-color: #ee3e80;
+	opacity: .8;
+	text-shadow: 1px 1px 0px #000000;
+}
+
+b {
+	text-decoration: underline;
+}
+
+div {
+	height: 300px;
+	width: 400px;
+	background-color: gray;
+}
+
+p {
+	color: rgb(100,100,90);
+	font-size: 200%;
+	font-weight: bold;
+	text-indent: 20px;
+	line-height: 1.4em;
+	letter-spacing: .05em;
+	word-spacing: .1em;
+	min-width: 850px;
+	max-width: 1050px;
+	min-height: 50px;
+	max-height: 60px;
+	overflow: hidden;
+}
+
+p[attr] {
+	font-size: 40px;
+}
+
+p[class="class1"] {
+	color: green;
+}
+
+p[class~="class5"] {
+	color: blue;
+}
+
+p[attr^="a"] {
+	color: purple;
+}
+
+p[attr*="ana"] {
+	color: pink;
+}
+
+p[attr*="nan"] {
+	color: pink;
+}
+
+p[attr$="ape"] {
+	color: violet;
+}
+
+p:first-letter {
+	font-size: 200%;
+}
+
+p:first-line {
+	font-weight: bold;
+}
+
+a:link {
+	color: red;
+}
+
+a:visited {
+	color: green;
+}
+
+a:hover {
+	color: purple;
+}
+
+button:active {
+	background-color: orange;
+}
+
+input:focus {
+	background-color: DarkRed;
+}
+
+ul {
+	background-color: hsla(0,100%,100%,.75);
+	list-style-image: url("images/sunglasses-small.png");
+	list-style-position: inside;
+}
+
+ol {
+	list-style-type: lower-roman;
+}
+
+li {
+	display: inline;
+}
+
+table {
+  font-family: arial, sans-serif;
+  border-collapse: seperate;
+  border-spacing: 10px;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+	background-color: lightblue;
+}
+
+tr:hover {
+	background-color: aqua;
+}
+
+fieldset {
+	width: 350px;
+	border: 1px solid #dcdcdc;
+	border-radius: 10px;
+	padding: 20px;
+}
+
+legend {
+	background-color:#efefef;
+	border: 1px solid #dcdcdc;
+	padding: 10px 20px;
+	text-align: left;
+	text-transform: uppercase;
+}
+
+blockquote {
+	float: right;
+	width: 275px;
+	font-size: 130%;
+	font-style: italic;
+	font-family: Georgia, Times, serif;
+	margin: 0px 0px 10px 10px;
+	padding: 10px;
+	border-top: 1px sold #665544;
+	border-bottom: 1px solid #665544;
+}
+
+img.large {
+	width: 500px;
+	height: 500px;
+}
+
+img.medium {
+	width: 250px;
+	height: 250px;
+}
+
+img.small {
+	width: 100px;
+	height: 100px;
+}
+
+img.align-left {
+	float: left;
+	margin-right: 10px;
+}
+
+img.align-right {
+	float: right;
+	margin-left: 10px;
+}
+
+img.align-center {
+	margin: 0px auto;
+	display: block;
+}
+
+p.text-with-background-image {
+	color: white;
+	font-size: 50px;
+	background-image: url("3.png");
+	/*background-repeat: no-repeat;*/
+	background-attachment: fixed;
+	background-position: 100% 100%;
+}
+
+.italicize-text {
+	font-style: italic;
+}
+
+.sub-header {
+	text-align: right;
+}
+
+.header-list {
+	margin-top: 100px;
+}
+
+.column1, .column2, .column3 {
+	width: 300px;
+	float: left;
+	margin: 10px;
+}
+
+#s1 {
+	color: red;
+	height: 75%;
+	width: 75%;
+	background-color: lightgreen;
+}
+
+#s3 {
+	visibility: hidden;
+}
+
+#personal {
+	text-align: right;
+}
+
+#p1 {
+	position: relative;
+	top: 10px;
+	left: 100px;
+}
+
+#head1 {
+	position: absolute;
+	top: 0px;
+	left: 800px;
+	width: 250px;
+}

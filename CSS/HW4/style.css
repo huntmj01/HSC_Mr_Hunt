@@ -1,0 +1,71 @@
+
+h3 {
+	text-shadow: 1px 1px 0px #000000;
+}
+
+p {
+	text-indent: 20px;
+	line-height: 1.4em;
+	letter-spacing: .05em;
+	word-spacing: .1em;
+}
+
+.sub-header {
+	text-align: right;
+}
+
+p:first-letter {
+	font-size: 200%;
+}
+
+p:first-line {
+	font-weight: bold;
+}
+
+a:link {
+	color: red;
+}
+
+a:visited {
+	color: green;
+}
+
+a:hover {
+	color: purple;
+}
+
+button:active {
+	background-color: orange;
+}
+
+input:focus {
+	background-color: DarkRed;
+}
+
+p[attr] {
+	font-size: 40px;
+}
+
+p[class="class1"] {
+	color: green;
+}
+
+p[class~="class5"] {
+	color: blue;
+}
+
+p[attr^="a"] {
+	color: purple;
+}
+
+p[attr*="ana"] {
+	color: pink;
+}
+
+p[attr*="nan"] {
+	color: pink;
+}
+
+p[attr$="ape"] {
+	color: violet;
+}

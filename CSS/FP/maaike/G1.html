@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Memory Game - Brain Beats</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+    </ul>
+</nav>
+
+<h1 class="title">Memory Match</h1>
+<p class="subtitle">Find all of the pairs to unlock a clue</p>
+
+<div class="game-board" id="gameBoard"></div>
+
+<div id="clueBox" class="clue-box hidden border-demo">
+    <h2 class="glow-text">Clue Unlocked!</h2>
+    <p id="clueText"></p>
+    <button id="goHomeBtn" class="home-btn">Go Home</button>
+</div>
+
+<div class="music-player">
+    <audio id="bg-music" autoplay loop>
+        <source src="m1.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+const symbols = ["★", "◆", "●", "▲", "♥", "☀"];
+let cards = [...symbols, ...symbols];
+
+cards.sort(() => Math.random() - 0.5);
+
+const board = document.getElementById("gameBoard");
+let flipped = [];
+let matched = 0;
+
+cards.forEach((symbol) => {
+    const card = document.createElement("div");
+    card.classList.add("card");
+    card.dataset.symbol = symbol;
+    board.appendChild(card);
+
+    card.addEventListener("click", () => flipCard(card));
+});
+
+function flipCard(card) {
+    if (card.classList.contains("flipped")) return;
+    if (flipped.length === 2) return;
+
+    card.classList.add("flipped");
+    flipped.push(card);
+
+    if (flipped.length === 2) {
+        setTimeout(checkMatch, 600);
+    }
+}
+
+function checkMatch() {
+    const [c1, c2] = flipped;
+
+    if (c1.dataset.symbol === c2.dataset.symbol) {
+        matched++;
+        if (matched === symbols.length) {
+            revealClue();
+        }
+    } else {
+        c1.classList.remove("flipped");
+        c2.classList.remove("flipped");
+    }
+
+    flipped = [];
+}
+
+function revealClue() {
+    localStorage.setItem("clue1_1", "R1C2");
+	localStorage.setItem("clue1_2", "R1C3");
+	localStorage.setItem("clue1_3", "R1C6");
+	localStorage.setItem("clue1_4", "R1C7");
+	
+	localStorage.setItem("clue1_5", "R2C1");
+	localStorage.setItem("clue1_6", "R2C2");
+	localStorage.setItem("clue1_7", "R2C3");
+	localStorage.setItem("clue1_8", "R2C4");
+	localStorage.setItem("clue1_9", "R2C5");
+	localStorage.setItem("clue1_10", "R2C6");
+	localStorage.setItem("clue1_11", "R2C7");
+	localStorage.setItem("clue1_12", "R2C8");
+
+    document.getElementById("clueText").innerText =
+        "Clues unlocked:\n" +
+		"Row 1 → Columns 2, 3, 6 7\n" +
+		"Row 2 → Columns 1-8";
+
+    document.getElementById("clueBox").classList.remove("hidden");
+}
+
+document.getElementById("goHomeBtn").onclick = () => {
+    window.location.href = "index.html";
+};
+
+function checkAllGamesComplete() {
+    const c1 = localStorage.getItem("clue1");
+    const c2 = localStorage.getItem("clue2");
+    const c3 = localStorage.getItem("clue3");
+    const c4 = localStorage.getItem("clue4");
+
+    if (c1 && c2 && c3 && c4) {
+        window.location.href = "G5.html";
+    } else {
+        window.location.href = "index.html";
+    }
+}
+</script>
+
+<footer>
+    <p>@ Student 2026</p>
+</footer>
+</body>
+</html>
