@@ -29,7 +29,7 @@ function validateEmail(e) {
 	if (!emailInput.value.includes('@')) {
 		errorElement.innerHTML += '<br>Email field must contain a valid email';
 	} else {
-		window.alert('Thanks for reaching out, ' + firstNameInput.value + '!');
+		window.alert('Thanks for reaching out, ' + firstNameInput.value + '!');	// Browser Object Model
 	}
 	e.preventDefault();
 }

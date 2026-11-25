@@ -12,7 +12,7 @@
    Calls to two or more methods on the Global Date Object
    ========================================================= */
 
-// literal notation
+// Object Within an Array Within an Object
 var pageInfo = {
 	title: 'Case Studies',
 	description: 'This page details different case studies for Principled Software Solutions.',
@@ -20,12 +20,12 @@ var pageInfo = {
 	isPublished: true,
 	caseStudies: [
 		{
-			title: 'MapAuthority',
+			title: 'MapAuthority',											// string
 			description: 'I partnered with Redesigned Retail to embark on a two year project to build a website designed to allow suppliers to monitor and enforce Amazon pricing among their retailers. As the sole developer, I built the entire site from the ground up, including setting up the full end-to-end cloud architecture. The result was a robust, scalable solution that met the client\'s needs and exceeded their expectations.',
 			quote: '"Matt delivered an exceptional product that exceeded our expectations. His ability to bridge the gap between stakeholders like myself and the complexities of technology is truly unparalleled." - Kyle H., Owner of Redesigned Retail and MapAuthority',
-			hasQuote: true,
-			durationMonths: 24,
-			technologiesLearned: ['C#', '.NET Core', 'Vue 3']
+			hasQuote: true,													// boolean
+			durationMonths: 24,												// number
+			technologiesLearned: ['C#', '.NET Core', 'Vue 3']				// array
 		},
 		{
 			title: 'Do it Best - Rebate Team',
@@ -38,22 +38,6 @@ var pageInfo = {
 	caseStudyCount: function () {
 		return this.caseStudies.length;
 	}
-};
-
-// Browser Object Model
-
-var screenWidth = window.screen.width;	// shown at the bottom of the page
-
-// window.open runs when the "Visit principledsoftware.net" button is clicked
-var visitButton = document.getElementById('visit');
-visitButton.onclick = function () {
-	window.open('https://principledsoftware.net');
-};
-
-// window.alert runs when the "Show a special message" button is clicked
-var messageButton = document.getElementById('special-message');
-messageButton.onclick = function () {
-	window.alert('a special message from principledsoftware.net');
 };
 
 // Document Object Model
@@ -101,13 +85,11 @@ div.innerHTML += pageBreak
 	+ pageInfo.caseStudies[1].technologiesLearned[2];
 	
 
-// Global Objects
-
-// String Object
+// Global String Object
 header.textContent = pageInfo.title.toUpperCase();
 div.innerHTML += pageBreak + pageInfo.title.toLowerCase();
 
-// Number Object
+// Global Number Object
 var number = 10.2366;
 
 div.innerHTML += pageBreak + number;
@@ -115,7 +97,7 @@ div.innerHTML += pageBreak + number.toFixed(2);
 div.innerHTML += pageBreak + number.toPrecision(3);
 div.innerHTML += pageBreak + number.toString() + ' (as a string)';
 
-// Math Object
+// Global Math Object
 var pi = Math.PI;
 
 div.innerHTML += pageBreak + pi;
@@ -124,11 +106,21 @@ div.innerHTML += pageBreak + 'Pi rounded: ' + Math.round(pi);
 var randomIndex = Math.floor(Math.random() * pageInfo.caseStudyCount());
 div.innerHTML += pageBreak + 'Featured case study: ' + pageInfo.caseStudies[randomIndex].title;
 
-// Date Object
+// Global Date Object
 var today = new Date();
 
 div.innerHTML += pageBreak + 'Page loaded on ' + today.toDateString();
 div.innerHTML += pageBreak + 'Copyright ' + today.getFullYear();
 
-// Browser Object Model (screen width from the top of the file)
-div.innerHTML += pageBreak + 'You are viewing this page on a screen that is ' + screenWidth + ' pixels wide.';
+// Browser Object Model
+div.innerHTML += pageBreak + 'You are viewing this page on a screen that is ' + window.screen.width + ' pixels wide.';
+
+var visitButton = document.getElementById('visit');
+visitButton.onclick = function () {
+	window.open('https://principledsoftware.net');
+};
+
+var messageButton = document.getElementById('special-message');
+messageButton.onclick = function () {
+	window.alert('a special message from principledsoftware.net');
+};

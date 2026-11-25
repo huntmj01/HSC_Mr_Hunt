@@ -54,6 +54,7 @@ var count = pageInfo.caseStudyCount();
 header.textContent = pageInfo.title;
 paragraph.textContent = pageInfo.description
 
+// Comparison Operators
 if (count == '2') {
     div.innerHTML += pageBreak + 'Case study count is equal to 2';
 }
@@ -86,8 +87,7 @@ if (count <= '2') {
     div.innerHTML += pageBreak + 'Case study count is less than or equal to 2';
 }
 
-// Logical Operators
-
+// Logical Operators and an If Else Statement
 if (count !== '2' && count > 2) {
     div.innerHTML += pageBreak + 'Case study is not strict equal to 2 and is greater than 2';
 } else {
@@ -102,7 +102,7 @@ if (!(count === '2')) {
     div.innerHTML += pageBreak + 'Case study is not strict equal to 2';
 }
 
-// Switch Satement
+// Switch Statement
 var date = new Date();
 var day = date.getDay();
 

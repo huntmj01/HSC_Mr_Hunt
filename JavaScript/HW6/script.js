@@ -41,7 +41,7 @@ var count = pageInfo.caseStudyCount();
 header.textContent = pageInfo.title;
 paragraph.textContent = pageInfo.description;
 
-// The for loop lists the case study titles
+// For Loop
 var caseCount = document.getElementById('case-count');
 caseCount.textContent = 'Case studies on this page: ';
 
@@ -53,8 +53,7 @@ for (var i = 0; i < count; i++) {
 	}
 }
 
-// The while loop builds each case study
-
+// While Loop
 var i = 0;
 
 while (i < count) {
@@ -73,8 +72,9 @@ function buildCaseStudy(index) {
 	div.innerHTML += pageBreak + 'Project length: ' + pageInfo.caseStudies[index].durationMonths + ' months';
 	
 	div.innerHTML += pageBreak 
-	+ 'Technologies learned: '; 
-	
+	+ 'Technologies learned: ';
+
+	// Do While Loop
 	var i = 0;
 	do {
 		div.innerHTML 

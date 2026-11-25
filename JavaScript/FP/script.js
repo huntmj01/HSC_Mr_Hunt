@@ -21,16 +21,18 @@
 
 var greetingElement = document.getElementById('greeting');
 
-var today = new Date();				// Date variable
+// Variables
+var today = new Date();
 var hourNow = today.getHours();		// Number variable
 var greeting = '';					// String variable
 var displayGreeting = true;			// Boolean variable
 
-if (hourNow > 18) {					// > is a Comparison Operator, everything inside the ( ) is called an expreesion, the full line is called a statement
+// Comparison and Logical Operators
+if (hourNow > 18) {					// > is a Comparison Operator
 	greeting = 'Good evening,';
 } else if (hourNow > 12) {
 	greeting = 'Good afternoon,';
-} else if (hourNow >= 5 && hourNow <= 12) {	// && is a Logical Operator, too early (before 5am) for a good morning
+} else if (hourNow >= 5 && hourNow <= 12) {	// && is a Logical Operator
 	greeting = 'Good morning,';
 } else {
 	greeting = 'Hello,';
@@ -40,21 +42,23 @@ if (displayGreeting) {
 	greetingElement.innerHTML += greeting;
 }
 
+// Arithmetic and String Operators
 var displayWeather = true;
 var degreesCelsius = 27;
-var degreesFarenheit = degreesCelsius * (9/5) + 32; // * and / are Arithmetic Operators, everything right of the = is called an expression, the full line is called a statement
+var degreesFarenheit = degreesCelsius * (9/5) + 32; // * and / are Arithmetic Operators
 
 if (displayWeather) {
-	greetingElement.innerHTML += '<br>It is currently ' + degreesFarenheit + ' degrees Fahrenheit.'; // String Operators, + is used to concatenate strings
+	greetingElement.innerHTML += '<br>It is currently ' + degreesFarenheit + ' degrees Fahrenheit.'; // + is a String Operator
 }
 
+// Arrays
 var skyConditions = ['Sunny', 'Rainy', 'Cloudy']; // Array variable
 
 greetingElement.innerHTML += '<br>Today it is ' + skyConditions[0];
 greetingElement.innerHTML += '<br>Tomorrow it will be ' + skyConditions[1];
 greetingElement.innerHTML += '<br>Next week it will be ' + skyConditions[2];
 
-skyConditions[2] = 'Snowy';
+skyConditions[2] = 'Snowy';	// Array variable reassignment
 
 greetingElement.innerHTML += '<br>The following week it will be ' + skyConditions[2];
 
@@ -66,7 +70,7 @@ greetingElement.innerHTML += '<br>The following week it will be ' + skyCondition
    An IIFE (Immediately Invoked Function Expression)
    ========================================================= */
 
-			//Header Message
+// Functions with No Parameters
 var message = 'A Day at the Studio...';
 
 function updateHeader() {
@@ -76,7 +80,6 @@ function updateHeader() {
 
 updateHeader();
 
-			//Paragraph Message
 var paragraphMessage = '"Come on guys!" yelled the exasperated director of the CBA evening news report, "We need more emotion in that! We\'re talking about explosions and car chases here, not bean counting! Alright, back from commercials in five... "And that is the sad ending of the crime of the century. Now, to Ms. Tonnerre with the evening\'s forecast:...';
 
 function updateParagraph() {
@@ -86,7 +89,7 @@ function updateParagraph() {
 
 updateParagraph();
 
-			//Weather Stuff
+// Function with a Parameter
 function calculateFarenheit (degreesCelsius) {
 	return degreesCelsius * (9/5) + 32;
 }
@@ -102,7 +105,7 @@ function updateTemp() {
 
 updateTemp();
 
-			//Area of house don't ask why this is here I don't know either :D
+// IIFE (Immediately Invoked Function Expression)
 var area = (function() {
 	var width = 30;
 	var height = 40;
@@ -131,8 +134,7 @@ areaElement.textContent = 'The area of my house is ' + area + ' sq ft';
    The updating of the value of a property on an object
    ========================================================= */
 
-// literal notation
-// (HW5 replaces caseStudies with an array of case study objects.)
+// Literal Notation (HW5 replaces caseStudies with an array of case study objects)
 var pageInfo = {
 	title: 'Case Studies',											// string
 	description: 'This page details different case studies for Principled Software Solutions.',
@@ -149,6 +151,7 @@ var header = document.getElementById('case-header');
 var paragraph = document.getElementById('case-paragraph');
 var div = document.getElementById('case-div');
 
+// Accessing the Object's Properties and Method
 var pageTitle = pageInfo.title;
 var caseStudyCount = pageInfo.caseStudyCount();
 
@@ -164,8 +167,7 @@ if (pageInfo.isPublished) {
 
 footer.textContent = 'Page ' + pageInfo.pageNumber + ' | ' + publishStatus;
 
-// constructor notation
-// Describes the blog post further down the page.
+// Constructor Notation
 var blogPost = new Object();
 
 blogPost.title = 'Homeschooling Web Design: No Experience Needed';		// string
@@ -191,15 +193,14 @@ if (blogPost.isPublished) {
 	postSummary.textContent = 'Draft';
 }
 
-// Updating an object
+// Updating a Property
 pageInfo.title = 'Principled Software Solutions Case Studies';
 header.textContent = pageInfo.title;
 
 pageInfo['description'] = 'This page details Principled Software Solutions case studies.';
 paragraph.textContent = pageInfo.description;
 
-// Removing a property
-// The paragraph keeps the description; the result of the delete is shown below it.
+// Removing a Property
 delete pageInfo.description;
 var deleteResult = document.getElementById('delete-result');
 deleteResult.textContent = 'After deleting it, pageInfo.description is ' + pageInfo.description;
@@ -219,7 +220,7 @@ deleteResult.textContent = 'After deleting it, pageInfo.description is ' + pageI
    Calls to two or more methods on the Global Date Object
    ========================================================= */
 
-// An object within an array within an object
+// Object Within an Array Within an Object
 pageInfo.caseStudies = [
 	{
 		title: 'MapAuthority',											// string
@@ -240,26 +241,26 @@ pageInfo.caseStudies = [
 
 var globalObjects = document.getElementById('global-objects');
 
-// Math Object
-var pi = Math.PI;
+// Document Object Model (displays a random featured case study; HW6 displays all of them)
 var randomIndex = Math.floor(Math.random() * pageInfo.caseStudyCount());
 var featured = pageInfo.caseStudies[randomIndex];
 
-// Document Object Model: display the featured case study's properties
-// (HW6 displays every case study in full.)
 globalObjects.innerHTML = 'Featured case study: ' + featured.title
 	+ '<br>Project length: ' + featured.durationMonths + ' months'
 	+ '<br>Has a client quote: ' + featured.hasQuote
 	+ '<br>Technologies learned: ' + featured.technologiesLearned;
 
+// Global Math Object
+var pi = Math.PI;
+
 globalObjects.innerHTML += pageBreak + pi;
 globalObjects.innerHTML += pageBreak + 'Pi rounded: ' + Math.round(pi);
 
-// String Object
+// Global String Object
 header.textContent = pageInfo.title.toUpperCase();
 globalObjects.innerHTML += pageBreak + pageInfo.title.toLowerCase();
 
-// Number Object
+// Global Number Object
 var number = 10.2366;
 
 globalObjects.innerHTML += pageBreak + number;
@@ -267,22 +268,19 @@ globalObjects.innerHTML += pageBreak + number.toFixed(2);
 globalObjects.innerHTML += pageBreak + number.toPrecision(3);
 globalObjects.innerHTML += pageBreak + number.toString() + ' (as a string)';
 
-// Date Object
+// Global Date Object
 var today = new Date();
 
 globalObjects.innerHTML += pageBreak + 'Page loaded on ' + today.toDateString();
 footer.textContent += ' | Copyright ' + today.getFullYear();
 
-// Browser Object Model
+// Browser Object Model (window.alert is used in validateEmail in HW10)
 greetingElement.innerHTML += '<br>You are viewing this page on a screen that is ' + window.screen.width + ' pixels wide.';
 
-// window.open runs when the "Visit principledsoftware.net" button is clicked
 var visitButton = document.getElementById('visit');
 visitButton.onclick = function () {
 	window.open('https://principledsoftware.net');
 };
-
-// window.alert runs when the contact form has a valid email (see validateEmail in HW10)
 
 
 /* =========================================================
@@ -294,7 +292,7 @@ visitButton.onclick = function () {
 
 var count = pageInfo.caseStudyCount();
 
-// The for loop lists the case study titles after the count from HW4
+// For Loop (adds the titles to the case study count from HW4)
 caseCount.textContent += ': ';
 
 for (var i = 0; i < count; i++) {
@@ -305,7 +303,7 @@ for (var i = 0; i < count; i++) {
 	}
 }
 
-// The while loop builds each case study
+// While Loop
 var i = 0;
 
 while (i < count) {
@@ -326,7 +324,7 @@ function buildCaseStudy(index) {
 	div.innerHTML += pageBreak
 	+ 'Technologies learned: ';
 
-	// The do while loop lists each technology
+	// Do While Loop
 	var i = 0;
 	do {
 		div.innerHTML
@@ -358,7 +356,6 @@ function buildCaseStudy(index) {
    ========================================================= */
 
 // Comparison Operators
-
 if (count == '2') {
     div.innerHTML += pageBreak + 'Case study count is equal to 2';
 }
@@ -391,8 +388,7 @@ if (count <= '2') {
     div.innerHTML += pageBreak + 'Case study count is less than or equal to 2';
 }
 
-// Logical Operators
-
+// Logical Operators and an If Else Statement
 if (count !== '2' && count > 2) {
     div.innerHTML += pageBreak + 'Case study is not strict equal to 2 and is greater than 2';
 } else {
@@ -407,7 +403,7 @@ if (!(count === '2')) {
     div.innerHTML += pageBreak + 'Case study is not strict equal to 2';
 }
 
-// Switch Satement
+// Switch Statement
 var date = new Date();
 var day = date.getDay();
 
@@ -452,18 +448,18 @@ switch (day) {
    - innerHTML
    ========================================================= */
 
-// Post info: counts paragraphs and list items, and names the first section
+// DOM Methods
 var postInfo = document.getElementById('post-info');
-
 var section1 = document.getElementById('s1');
 var paragraphs = document.getElementsByClassName('paragraph');
 var listItems = document.getElementsByTagName('li');
+var ulListItem = document.querySelector('ul>li');
 
+// textContent and innerHTML
 postInfo.innerHTML = 'This post has ' + paragraphs.length + ' paragraphs and '
 	+ listItems.length + ' list items. It starts with "' + section1.textContent + '"';
 
-// Table of contents: label where to start and what comes next
-var ulListItem = document.querySelector('ul>li');
+// previousElementSibling and nextElementSibling
 var prevItem = ulListItem.previousElementSibling;
 var nextItem = ulListItem.nextElementSibling;
 
@@ -473,13 +469,14 @@ if (prevItem == null) {
 
 nextItem.innerHTML += ' (up next)';
 
-// Applications list: update the first item and bold the last item
+// firstElementChild and lastElementChild
 var list = document.getElementsByTagName('ul')[1];
 var firstItem = list.firstElementChild;
 var lastItem = list.lastElementChild;
 firstItem.textContent = 'Updated text';
 lastItem.innerHTML = '<b>' + lastItem.textContent + '</b>';
 
+// Add space above each paragraph
 for (var i = 0; i < paragraphs.length; i++) {
 	paragraphs[i].innerHTML = pageBreak + paragraphs[i].textContent;
 }
@@ -497,34 +494,30 @@ for (var i = 0; i < paragraphs.length; i++) {
    - className
    ========================================================= */
 
-// adding/removing elements
+// Adding Elements
 var list = document.getElementsByTagName('ul')[1];
 var newListItem = document.createElement('li');
 var newText = document.createTextNode('Create Video Games');
 newListItem.appendChild(newText);
 list.appendChild(newListItem);
 
+// Removing Elements (removeChild returns the removed item, so the item
+// HW8 updated is added back to the end of the list instead of disappearing)
 var firstItem = list.firstElementChild;
 var removedItem = list.removeChild(firstItem);
-
-// removeChild returns the removed item, so the item HW8 updated can be
-// added back at the end of the list instead of disappearing.
 list.appendChild(removedItem);
 
-// attribute nodes
-
-// Named blogHeader so it doesn't replace the Case Studies header variable from HW4.
+// Attribute Nodes
 var blogHeader = document.querySelector('h2');
 if (blogHeader.hasAttribute('class')) {
 	var attr = blogHeader.getAttribute('class');
 
 	blogHeader.className = 'header-color-red';
 
-	// Hovering over the heading shows its original class
 	blogHeader.title = 'Original class: ' + attr + '. Click to remove the class.';
 }
 
-// Clicking the red heading removes its class, which turns it back to black
+// Clicking the heading removes its class
 blogHeader.onclick = function () {
 	blogHeader.removeAttribute('class');
 };
@@ -561,7 +554,7 @@ function validateEmail(e) {
 	if (!emailInput.value.includes('@')) {
 		errorElement.innerHTML += '<br>Email field must contain a valid email';
 	} else {
-		window.alert('Thanks for reaching out, ' + firstNameInput.value + '!');	// HW5: window.alert
+		window.alert('Thanks for reaching out, ' + firstNameInput.value + '!');	// Browser Object Model
 	}
 	e.preventDefault();
 }

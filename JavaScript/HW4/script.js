@@ -16,7 +16,7 @@
    The updating of the value of a property on an object
    ========================================================= */
 
-// literal notation
+// Literal Notation
 var pageInfo = {
 	title: 'Case Studies',											// string
 	description: 'This page details different case studies for Principled Software Solutions.',
@@ -28,6 +28,7 @@ var pageInfo = {
 	}
 };
 
+// Accessing the Object's Properties and Method
 var pageTitle = pageInfo.title;
 var caseStudyCount = pageInfo.caseStudyCount();
 
@@ -46,7 +47,7 @@ footer.textContent = 'Page ' + pageInfo.pageNumber + ' | ' + publishStatus;
 var header = document.getElementById('header');
 header.textContent = pageTitle;
 
-// constructor notation
+// Constructor Notation
 var blogPost = new Object();
 
 blogPost.title = 'Homeschooling Web Design: No Experience Needed';		// string
@@ -69,7 +70,7 @@ if (blogPost.isPublished) {
 	postSummary.textContent = 'From the blog: ' + blogPost.title + ' (Draft)';
 }
 
-// Updating an object
+// Updating a Property
 pageInfo.title = 'Principled Software Solutions Case Studies';
 header.textContent = pageInfo.title;
 
@@ -78,7 +79,7 @@ var paragraph = document.getElementById('paragraph');
 pageInfo['description'] = 'This page details Principled Software Solutions case studies.';
 paragraph.textContent = pageInfo.description;
 
-// The paragraph keeps the description; the result of the delete is shown below it.
+// Removing a Property
 delete pageInfo.description;
 var deleteResult = document.getElementById('delete-result');
 deleteResult.textContent = 'After deleting it, pageInfo.description is ' + pageInfo.description;
