@@ -1,3 +1,12 @@
+/* =========================================================
+   Events ⚡
+   DOM Event Handlers
+   - onblur
+   - onclick
+   Event Listener without parameters
+   Event Listener with parameters
+   ========================================================= */
+
 var firstNameInput, lastNameInput, emailInput, 
 	messageInput, sendButton, errorElement;
 

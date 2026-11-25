@@ -1,15 +1,24 @@
 /* =========================================================
    JavaScript Final Project
    A summation of Homework 2 through Homework 10.
-   Each block below is labeled with the homework it came from.
+   The file has nine sections, one per homework, in order.
+   Each section starts with that homework's requirements.
    ========================================================= */
 
 
-// =========================================================
-// HW2: Variables, Operators, and Arrays
-// =========================================================
+/* =========================================================
+   HW2 - Basic JS Instructions 📜
+   A number variable
+   A string variable
+   A boolean variable
+   An array variable
+   A statement with one or more comparison operators
+   A statement with one or more logical operators
+   A statement with one or more arithmetic operators
+   A statement with one or more string operators
+   An array variable reassignment
+   ========================================================= */
 
-// Originally used document.write; now writes into the greeting div.
 var greetingElement = document.getElementById('greeting');
 
 var today = new Date();				// Date variable
@@ -50,9 +59,12 @@ skyConditions[2] = 'Snowy';
 greetingElement.innerHTML += '<br>The following week it will be ' + skyConditions[2];
 
 
-// =========================================================
-// HW3: Functions
-// =========================================================
+/* =========================================================
+   HW3 - Functions and Methods 🔧
+   A function with no parameters
+   A function with one or more parameters
+   An IIFE (Immediately Invoked Function Expression)
+   ========================================================= */
 
 			//Header Message
 var message = 'A Day at the Studio...';
@@ -84,7 +96,7 @@ var degreesCelsius = 27;
 var degreesFarenheit = calculateFarenheit(degreesCelsius);
 
 function updateTemp() {
-	var temp = document.getElementById('temp'); // Fix: temp was never defined in HW3
+	var temp = document.getElementById('temp');
 	temp.textContent = degreesFarenheit + ' degrees';
 }
 
@@ -101,33 +113,32 @@ var areaElement = document.getElementById('area');
 areaElement.textContent = 'The area of my house is ' + area + ' sq ft';
 
 
-// =========================================================
-// Case Studies data (shared by HW4 - HW7)
-// =========================================================
+/* =========================================================
+   HW4 - Objects Part 1 📦
+   An object written using literal notation that contains:
+   - A string
+   - A number
+   - A boolean
+   - An array
+   - A function
+   An object written using constructor notation that contains:
+   - A string
+   - A number
+   - A boolean
+   - An array
+   - A function
+   The removal of a property on an object
+   The updating of the value of a property on an object
+   ========================================================= */
 
-// This is the HW6 version of pageInfo, the most complete one.
+// literal notation
+// (HW5 replaces caseStudies with an array of case study objects.)
 var pageInfo = {
 	title: 'Case Studies',											// string
 	description: 'This page details different case studies for Principled Software Solutions.',
 	pageNumber: 1,													// number
 	isPublished: true,												// boolean
-	caseStudies: [													// array
-		{
-			title: 'MapAuthority',
-			description: 'I partnered with Redesigned Retail to embark on a two year project to build a website designed to allow suppliers to monitor and enforce Amazon pricing among their retailers. As the sole developer, I built the entire site from the ground up, including setting up the full end-to-end cloud architecture. The result was a robust, scalable solution that met the client\'s needs and exceeded their expectations.',
-			quote: '"Matt delivered an exceptional product that exceeded our expectations. His ability to bridge the gap between stakeholders like myself and the complexities of technology is truly unparalleled." - Kyle H., Owner of Redesigned Retail and MapAuthority',
-			hasQuote: true,
-			durationMonths: 24,
-			technologiesLearned: ['C#', '.NET Core', 'Vue 3']
-		},
-		{
-			title: 'Do it Best - Rebate Team',
-			description: 'The Rebate Team was one of the largest and most collaborative development teams at Do it Best, consisting of eight developers (myself included), a UI/UX engineer, a business analyst, and finance stakeholders. Over the course of six months, we worked closely with the finance team to design and develop a robust application for calculating and managing member store rebates. The application was successfully delivered on time and within budget, meeting all stakeholder expectations. Additionally, the Rebate Team was recognized for its exceptional collaboration and performance, earning the highest developer satisfaction rating among all teams at Do it Best. This experience not only showcased my ability to work effectively within a large, cross-functional team but also reinforced the importance of aligning technical solutions with business needs to drive impactful results.',
-			hasQuote: false,
-			durationMonths: 6,
-			technologiesLearned: ['C#', '.NET Core', 'Aurelia', 'MSSQL']
-		}
-	],
+	caseStudies: ['MapAuthority', 'Do it Best - Rebate Team'],		// array
 	caseStudyCount: function () {									// function
 		return this.caseStudies.length;
 	}
@@ -138,19 +149,20 @@ var header = document.getElementById('case-header');
 var paragraph = document.getElementById('case-paragraph');
 var div = document.getElementById('case-div');
 
-
-// =========================================================
-// HW4: Objects
-// =========================================================
-
 var pageTitle = pageInfo.title;
 var caseStudyCount = pageInfo.caseStudyCount();
 
 var caseCount = document.getElementById('case-count');
 caseCount.textContent = 'The ' + pageTitle + ' page contains ' + caseStudyCount + ' case studies';
-// (pageNumber and isPublished are shown in the footer at the bottom of this file)
 
-header.textContent = pageTitle;
+var footer = document.getElementById('footer');
+var publishStatus = 'Draft';
+
+if (pageInfo.isPublished) {
+	publishStatus = 'Published';
+}
+
+footer.textContent = 'Page ' + pageInfo.pageNumber + ' | ' + publishStatus;
 
 // constructor notation
 // Describes the blog post further down the page.
@@ -181,24 +193,87 @@ if (blogPost.isPublished) {
 
 // Updating an object
 pageInfo.title = 'Principled Software Solutions Case Studies';
-
-setTimeout(() => {
-	header.textContent = pageInfo.title;
-}, 3000);
+header.textContent = pageInfo.title;
 
 pageInfo['description'] = 'This page details Principled Software Solutions case studies.';
 paragraph.textContent = pageInfo.description;
 
-// The HW4 "delete" demo is at the very end of the Case Studies code,
-// so the rest of the page can still use pageInfo.description.
+// Removing a property
+// The paragraph keeps the description; the result of the delete is shown below it.
+delete pageInfo.description;
+var deleteResult = document.getElementById('delete-result');
+deleteResult.textContent = 'After deleting it, pageInfo.description is ' + pageInfo.description;
 
 
-// =========================================================
-// HW5: Browser Object Model, Document Object Model, Global Objects
-// =========================================================
+/* =========================================================
+   HW5 - Objects Part 2 🧩
+   An object within an array within an object that contains:
+   - A string
+   - A number
+   - A boolean
+   - An array
+   Calls to methods on the document object model to display the properties of the object created above to the web page
+   Calls to two or more methods on the Global String Object
+   Calls to two or more methods on the Global Number Object
+   Calls to two or more methods on the Global Math Object
+   Calls to two or more methods on the Global Date Object
+   ========================================================= */
+
+// An object within an array within an object
+pageInfo.caseStudies = [
+	{
+		title: 'MapAuthority',											// string
+		description: 'I partnered with Redesigned Retail to embark on a two year project to build a website designed to allow suppliers to monitor and enforce Amazon pricing among their retailers. As the sole developer, I built the entire site from the ground up, including setting up the full end-to-end cloud architecture. The result was a robust, scalable solution that met the client\'s needs and exceeded their expectations.',
+		quote: '"Matt delivered an exceptional product that exceeded our expectations. His ability to bridge the gap between stakeholders like myself and the complexities of technology is truly unparalleled." - Kyle H., Owner of Redesigned Retail and MapAuthority',
+		hasQuote: true,													// boolean
+		durationMonths: 24,												// number
+		technologiesLearned: ['C#', '.NET Core', 'Vue 3']				// array
+	},
+	{
+		title: 'Do it Best - Rebate Team',
+		description: 'The Rebate Team was one of the largest and most collaborative development teams at Do it Best, consisting of eight developers (myself included), a UI/UX engineer, a business analyst, and finance stakeholders. Over the course of six months, we worked closely with the finance team to design and develop a robust application for calculating and managing member store rebates. The application was successfully delivered on time and within budget, meeting all stakeholder expectations. Additionally, the Rebate Team was recognized for its exceptional collaboration and performance, earning the highest developer satisfaction rating among all teams at Do it Best. This experience not only showcased my ability to work effectively within a large, cross-functional team but also reinforced the importance of aligning technical solutions with business needs to drive impactful results.',
+		hasQuote: false,
+		durationMonths: 6,
+		technologiesLearned: ['C#', '.NET Core', 'Aurelia', 'MSSQL']
+	}
+];
+
+var globalObjects = document.getElementById('global-objects');
+
+// Math Object
+var pi = Math.PI;
+var randomIndex = Math.floor(Math.random() * pageInfo.caseStudyCount());
+var featured = pageInfo.caseStudies[randomIndex];
+
+// Document Object Model: display the featured case study's properties
+// (HW6 displays every case study in full.)
+globalObjects.innerHTML = 'Featured case study: ' + featured.title
+	+ '<br>Project length: ' + featured.durationMonths + ' months'
+	+ '<br>Has a client quote: ' + featured.hasQuote
+	+ '<br>Technologies learned: ' + featured.technologiesLearned;
+
+globalObjects.innerHTML += pageBreak + pi;
+globalObjects.innerHTML += pageBreak + 'Pi rounded: ' + Math.round(pi);
+
+// String Object
+header.textContent = pageInfo.title.toUpperCase();
+globalObjects.innerHTML += pageBreak + pageInfo.title.toLowerCase();
+
+// Number Object
+var number = 10.2366;
+
+globalObjects.innerHTML += pageBreak + number;
+globalObjects.innerHTML += pageBreak + number.toFixed(2);
+globalObjects.innerHTML += pageBreak + number.toPrecision(3);
+globalObjects.innerHTML += pageBreak + number.toString() + ' (as a string)';
+
+// Date Object
+var today = new Date();
+
+globalObjects.innerHTML += pageBreak + 'Page loaded on ' + today.toDateString();
+footer.textContent += ' | Copyright ' + today.getFullYear();
 
 // Browser Object Model
-
 greetingElement.innerHTML += '<br>You are viewing this page on a screen that is ' + window.screen.width + ' pixels wide.';
 
 // window.open runs when the "Visit principledsoftware.net" button is clicked
@@ -209,16 +284,13 @@ visitButton.onclick = function () {
 
 // window.alert runs when the contact form has a valid email (see validateEmail in HW10)
 
-// Global Objects
 
-// String Object
-// Uses pageTitle (the original title) so that HW4's 3 second title update still shows.
-header.textContent = pageTitle.toUpperCase();
-
-
-// =========================================================
-// HW6: Loops
-// =========================================================
+/* =========================================================
+   HW6 - Decisions/Loops Part 1 🤔
+   A for loop that iterates over an array
+   A while loop that iterates over an array
+   A do while loop that iterates over an array
+   ========================================================= */
 
 var count = pageInfo.caseStudyCount();
 
@@ -234,7 +306,6 @@ for (var i = 0; i < count; i++) {
 }
 
 // The while loop builds each case study
-
 var i = 0;
 
 while (i < count) {
@@ -255,6 +326,7 @@ function buildCaseStudy(index) {
 	div.innerHTML += pageBreak
 	+ 'Technologies learned: ';
 
+	// The do while loop lists each technology
 	var i = 0;
 	do {
 		div.innerHTML
@@ -266,34 +338,24 @@ function buildCaseStudy(index) {
 }
 
 
-// =========================================================
-// HW5 (continued): String, Number, and Math Objects
-// =========================================================
-
-// String Object
-div.innerHTML += pageBreak + pageTitle.toLowerCase();
-
-// Number Object
-var number = 10.2366;
-
-div.innerHTML += pageBreak + number;
-div.innerHTML += pageBreak + number.toFixed(2);
-div.innerHTML += pageBreak + number.toPrecision(3);
-div.innerHTML += pageBreak + number.toString() + ' (as a string)';
-
-// Math Object
-var pi = Math.PI;
-
-div.innerHTML += pageBreak + pi;
-div.innerHTML += pageBreak + 'Pi rounded: ' + Math.round(pi);
-
-var randomIndex = Math.floor(Math.random() * count);
-div.innerHTML += pageBreak + 'Featured case study: ' + pageInfo.caseStudies[randomIndex].title;
-
-
-// =========================================================
-// HW7: Comparison Operators, Logical Operators, Switch Statements
-// =========================================================
+/* =========================================================
+   HW7 - Decisions/Loops Part 2 🔄
+   Comparison Operators
+   - ==
+   - !=
+   - ===
+   - !==
+   - >
+   - <
+   - >=
+   - <=
+   Logical Operators
+   - &&
+   - ||
+   - !
+   An if else statement
+   A switch statement
+   ========================================================= */
 
 // Comparison Operators
 
@@ -329,14 +391,6 @@ if (count <= '2') {
     div.innerHTML += pageBreak + 'Case study count is less than or equal to 2';
 }
 
-// Comparing two expressions (moved here from HW7's earlier draft)
-
-var fudgeFactor = 1;
-
-if ((count + fudgeFactor) > (1 + 1)) {
-    div.innerHTML += pageBreak + 'Case study count with fudge factor is greater than 2';
-}
-
 // Logical Operators
 
 if (count !== '2' && count > 2) {
@@ -355,7 +409,7 @@ if (!(count === '2')) {
 
 // Switch Satement
 var date = new Date();
-var day = date.getDay(); // Fix: was day.getDay(), which crashed
+var day = date.getDay();
 
 switch (day) {
     case 0:
@@ -382,18 +436,21 @@ switch (day) {
 }
 
 
-// =========================================================
-// HW4 (continued): Deleting a property
-// =========================================================
-
-// This runs last so the Case Studies paragraph keeps its text.
-delete pageInfo.description;
-div.innerHTML += pageBreak + 'After deleting it, pageInfo.description is ' + pageInfo.description;
-
-
-// =========================================================
-// HW8: Accessing Elements and Traversing the DOM
-// =========================================================
+/* =========================================================
+   HW8 - DOM Part 1 🌐
+   DOM methods
+   - getElementById
+   - getElementsByClassName
+   - getElementsByTagName
+   - querySelector
+   DOM element properties
+   - nextElementSibling
+   - previousElementSibling
+   - firstElementChild
+   - lastElementChild
+   - textContent
+   - innerHTML
+   ========================================================= */
 
 // Post info: counts paragraphs and list items, and names the first section
 var postInfo = document.getElementById('post-info');
@@ -428,9 +485,17 @@ for (var i = 0; i < paragraphs.length; i++) {
 }
 
 
-// =========================================================
-// HW9: Adding/Removing Elements and Attribute Nodes
-// =========================================================
+/* =========================================================
+   HW9 - DOM Part 2 📄
+   DOM methods
+   - createElement
+   - createTextNode
+   - appendChild
+   - removeChild
+   - hasAttribute
+   DOM element properties
+   - className
+   ========================================================= */
 
 // adding/removing elements
 var list = document.getElementsByTagName('ul')[1];
@@ -439,13 +504,16 @@ var newText = document.createTextNode('Create Video Games');
 newListItem.appendChild(newText);
 list.appendChild(newListItem);
 
-var firstItem = list.firstChild;
-list.removeChild(firstItem);
+var firstItem = list.firstElementChild;
+var removedItem = list.removeChild(firstItem);
+
+// removeChild returns the removed item, so the item HW8 updated can be
+// added back at the end of the list instead of disappearing.
+list.appendChild(removedItem);
 
 // attribute nodes
 
-// Renamed from header to blogHeader so it doesn't replace the Case Studies
-// header that HW4's setTimeout updates.
+// Named blogHeader so it doesn't replace the Case Studies header variable from HW4.
 var blogHeader = document.querySelector('h2');
 if (blogHeader.hasAttribute('class')) {
 	var attr = blogHeader.getAttribute('class');
@@ -462,9 +530,14 @@ blogHeader.onclick = function () {
 };
 
 
-// =========================================================
-// HW10: Events and Form Validation
-// =========================================================
+/* =========================================================
+   HW10 - Events ⚡
+   DOM Event Handlers
+   - onblur
+   - onclick
+   Event Listener without parameters
+   Event Listener with parameters
+   ========================================================= */
 
 var firstNameInput, lastNameInput, emailInput,
 	messageInput, sendButton, errorElement;
@@ -518,17 +591,3 @@ messageInput.addEventListener('blur', function () {
 	var minLength = 5;
 	validateMessage(minLength);
 }, false);
-
-
-// =========================================================
-// Footer: HW4 pageInfo.pageNumber and isPublished, HW5 Date Object
-// =========================================================
-
-var footer = document.getElementById('footer');
-var publishStatus = 'Draft';
-
-if (pageInfo.isPublished) {
-	publishStatus = 'Published';
-}
-
-footer.textContent = 'Page ' + pageInfo.pageNumber + ' | ' + publishStatus + ' | Copyright ' + today.getFullYear();

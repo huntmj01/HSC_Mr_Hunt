@@ -1,3 +1,16 @@
+/* =========================================================
+   Basic JS Instructions 📜
+   A number variable
+   A string variable
+   A boolean variable
+   An array variable
+   A statement with one or more comparison operators
+   A statement with one or more logical operators
+   A statement with one or more arithmetic operators
+   A statement with one or more string operators
+   An array variable reassignment
+   ========================================================= */
+
 var today = new Date();				// Date variable
 var hourNow = today.getHours();		// Number variable
 var greeting = '';					// String variable

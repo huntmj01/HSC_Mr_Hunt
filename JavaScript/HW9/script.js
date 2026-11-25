@@ -1,3 +1,14 @@
+/* =========================================================
+   DOM Part 2 📄
+   DOM methods
+   - createElement
+   - createTextNode
+   - appendChild
+   - removeChild
+   - hasAttribute
+   DOM element properties
+   - className
+   ========================================================= */
 
 // adding/removing elements
 var list = document.getElementsByTagName('ul')[1];
@@ -6,7 +17,7 @@ var newText = document.createTextNode('Create Video Games');
 newListItem.appendChild(newText);
 list.appendChild(newListItem);
 
-var firstItem = list.firstChild;
+var firstItem = list.firstElementChild;
 list.removeChild(firstItem);
 
 // attribute nodes

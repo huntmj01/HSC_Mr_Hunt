@@ -1,3 +1,22 @@
+/* =========================================================
+   Decisions/Loops Part 2 🔄
+   Comparison Operators
+   - ==
+   - !=
+   - ===
+   - !==
+   - >
+   - <
+   - >=
+   - <=
+   Logical Operators
+   - &&
+   - ||
+   - !
+   An if else statement
+   A switch statement
+   ========================================================= */
+
 var pageInfo = {
     title: 'Case Studies',
     description: 'This page detailes different case studies for Principled Software Solutions',
@@ -65,14 +84,6 @@ if (count >= '2') {
 
 if (count <= '2') {
     div.innerHTML += pageBreak + 'Case study count is less than or equal to 2';
-}
-
-// Comparing two expressions
-
-var fudgeFactor = 1;
-
-if ((count + fudgeFactor) > (1 + 1)) {
-    div.innerHTML += pageBreak + 'Case study count with fudge factor is greater than 2';
 }
 
 // Logical Operators

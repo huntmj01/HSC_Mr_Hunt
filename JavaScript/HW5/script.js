@@ -1,3 +1,17 @@
+/* =========================================================
+   Objects Part 2 🧩
+   An object within an array within an object that contains:
+   - A string
+   - A number
+   - A boolean
+   - An array
+   Calls to methods on the document object model to display the properties of the object created above to the web page
+   Calls to two or more methods on the Global String Object
+   Calls to two or more methods on the Global Number Object
+   Calls to two or more methods on the Global Math Object
+   Calls to two or more methods on the Global Date Object
+   ========================================================= */
+
 // literal notation
 var pageInfo = {
 	title: 'Case Studies',
@@ -113,6 +127,7 @@ div.innerHTML += pageBreak + 'Featured case study: ' + pageInfo.caseStudies[rand
 // Date Object
 var today = new Date();
 
+div.innerHTML += pageBreak + 'Page loaded on ' + today.toDateString();
 div.innerHTML += pageBreak + 'Copyright ' + today.getFullYear();
 
 // Browser Object Model (screen width from the top of the file)

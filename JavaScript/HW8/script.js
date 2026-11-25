@@ -1,3 +1,19 @@
+/* =========================================================
+   DOM Part 1 🌐
+   DOM methods
+   - getElementById
+   - getElementsByClassName
+   - getElementsByTagName
+   - querySelector
+   DOM element properties
+   - nextElementSibling
+   - previousElementSibling
+   - firstElementChild
+   - lastElementChild
+   - textContent
+   - innerHTML
+   ========================================================= */
+
 // Accessing Elements
 
 // Post info: counts paragraphs and list items, and names the first section

@@ -1,3 +1,21 @@
+/* =========================================================
+   Objects Part 1 📦
+   An object written using literal notation that contains:
+   - A string
+   - A number
+   - A boolean
+   - An array
+   - A function
+   An object written using constructor notation that contains:
+   - A string
+   - A number
+   - A boolean
+   - An array
+   - A function
+   The removal of a property on an object
+   The updating of the value of a property on an object
+   ========================================================= */
+
 // literal notation
 var pageInfo = {
 	title: 'Case Studies',											// string
@@ -53,10 +71,7 @@ if (blogPost.isPublished) {
 
 // Updating an object
 pageInfo.title = 'Principled Software Solutions Case Studies';
-
-setTimeout(() => {
-	header.textContent = pageInfo.title;
-}, 3000);
+header.textContent = pageInfo.title;
 
 var paragraph = document.getElementById('paragraph');
 

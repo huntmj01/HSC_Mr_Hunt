@@ -1,3 +1,10 @@
+/* =========================================================
+   Decisions/Loops Part 1 🤔
+   A for loop that iterates over an array
+   A while loop that iterates over an array
+   A do while loop that iterates over an array
+   ========================================================= */
+
 var pageInfo = {
 	title: 'Case Studies',
 	description: 'This page details different case studies for Principled Software Solutions.',

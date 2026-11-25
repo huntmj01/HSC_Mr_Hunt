@@ -1,3 +1,10 @@
+/* =========================================================
+   Functions and Methods 🔧
+   A function with no parameters
+   A function with one or more parameters
+   An IIFE (Immediately Invoked Function Expression)
+   ========================================================= */
+
 			//Header Message
 var message = 'A Day at the Studio...';
 
