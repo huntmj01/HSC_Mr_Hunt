@@ -8,8 +8,6 @@
 var pageInfo = {
 	title: 'Case Studies',
 	description: 'This page details different case studies for Principled Software Solutions.',
-	pageNumber: 1,
-	isPublished: true,
 	caseStudies: [
 		{
 			title: 'MapAuthority',
