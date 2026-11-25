@@ -3,7 +3,7 @@ var hourNow = today.getHours();		// Number variable
 var greeting = '';					// String variable
 var displayGreeting = true;			// Boolean variable
 
-if (hourNow > 18) {					// > is a Logical Operator, everything inside the ( ) is called an expreesion, the full line is called a statement
+if (hourNow > 18) {					// > is a Comparison Operator, everything inside the ( ) is called an expreesion, the full line is called a statement
 	greeting = 'Good evening,';
 } else if (hourNow > 12) {
 	greeting = 'Good afternoon,';
