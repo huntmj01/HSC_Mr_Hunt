@@ -10,19 +10,23 @@ var listItems = document.getElementsByTagName('li');
 postInfo.innerHTML = 'This post has ' + paragraphs.length + ' paragraphs and '
 	+ listItems.length + ' list items. It starts with "' + section1.textContent + '"';
 
+// Table of contents: label where to start and what comes next
 var ulListItem = document.querySelector('ul>li');
-console.log(ulListItem);
-var prevItem = ulListItem.previousSibling;
-var nextItem = ulListItem.nextSibling;
-console.log(prevItem);
-console.log(nextItem);
+var prevItem = ulListItem.previousElementSibling;
+var nextItem = ulListItem.nextElementSibling;
 
+if (prevItem == null) {
+	ulListItem.innerHTML += ' (start here)';
+}
+
+nextItem.innerHTML += ' (up next)';
+
+// Applications list: update the first item and bold the last item
 var list = document.getElementsByTagName('ul')[1];
-var firstItem = list.firstChild;
-var lastItem = list.lastChild;
-console.log(firstItem);
-console.log(lastItem);
+var firstItem = list.firstElementChild;
+var lastItem = list.lastElementChild;
 firstItem.textContent = 'Updated text';
+lastItem.innerHTML = '<b>' + lastItem.textContent + '</b>';
 
 var pageBreak = '<br><br>';
 for (var i = 0; i < paragraphs.length; i++) {
