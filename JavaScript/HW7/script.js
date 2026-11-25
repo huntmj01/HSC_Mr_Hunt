@@ -150,7 +150,7 @@ var paragraph = document.getElementById('paragraph');
 var div = document.getElementById('div');
 var count = pageInfo.caseStudyCount();
 
-headertextContent = pageInfo.title;
+header.textContent = pageInfo.title;
 paragraph.textContent = pageInfo.description
 
 if (count == '2') {
@@ -194,7 +194,7 @@ if (count !== '2' && count > 2) {
 }
 
 if (count !== '2' || count > 2) {
-    div.innerHTML += pageBreak + 'Case study is not strict equal to 2 and is greater than 2';
+    div.innerHTML += pageBreak + 'Case study is not strict equal to 2 or is greater than 2';
 }
 
 if (!(count === '2')) {
@@ -203,7 +203,7 @@ if (!(count === '2')) {
 
 // Switch Satement
 var date = new Date();
-var day = day.getDay();
+var day = date.getDay();
 
 switch (day) {
     case 0:

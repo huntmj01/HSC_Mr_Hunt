@@ -28,6 +28,7 @@ var degreesCelsius = 27;
 var degreesFarenheit = calculateFarenheit(degreesCelsius);
 
 function updateTemp() {
+	var temp = document.getElementById('temp');
 	temp.textContent = degreesFarenheit + ' degrees';
 }
 
