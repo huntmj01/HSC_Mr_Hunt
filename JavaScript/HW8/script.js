@@ -1,15 +1,14 @@
 // Accessing Elements
 
+// Post info: counts paragraphs and list items, and names the first section
+var postInfo = document.getElementById('post-info');
+
 var section1 = document.getElementById('s1');
-console.log(section1);
-
 var paragraphs = document.getElementsByClassName('paragraph');
-console.log(paragraphs);
-console.log(paragraphs[0]);
-
 var listItems = document.getElementsByTagName('li');
-console.log(listItems);
-console.log(listItems[0]);
+
+postInfo.innerHTML = 'This post has ' + paragraphs.length + ' paragraphs and '
+	+ listItems.length + ' list items. It starts with "' + section1.textContent + '"';
 
 var ulListItem = document.querySelector('ul>li');
 console.log(ulListItem);

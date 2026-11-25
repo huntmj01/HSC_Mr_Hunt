@@ -41,4 +41,5 @@ var area = (function() {
 	return width * height;
 }());
 
-console.log('The area of my house is ' + area + 'sq ft');
+var areaElement = document.getElementById('area');
+areaElement.textContent = 'The area of my house is ' + area + ' sq ft';

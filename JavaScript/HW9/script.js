@@ -14,10 +14,15 @@ list.removeChild(firstItem);
 var header = document.querySelector('h2');
 if (header.hasAttribute('class')) {
 	var attr = header.getAttribute('class');
-	console.log('Header attribute is ' + attr);
 
 	header.className = 'header-color-red';
+
+	// Hovering over the heading shows its original class
+	header.title = 'Original class: ' + attr + '. Click to remove the class.';
 }
 
-//header.removeAttribute('class');
+// Clicking the red heading removes its class, which turns it back to black
+header.onclick = function () {
+	header.removeAttribute('class');
+};
 

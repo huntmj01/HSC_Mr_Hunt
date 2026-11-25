@@ -34,9 +34,19 @@ var count = pageInfo.caseStudyCount();
 header.textContent = pageInfo.title;
 paragraph.textContent = pageInfo.description;
 
+// The for loop lists the case study titles
+var caseCount = document.getElementById('case-count');
+caseCount.textContent = 'Case studies on this page: ';
+
 for (var i = 0; i < count; i++) {
-	//buildCaseStudy(i);
+	caseCount.textContent += pageInfo.caseStudies[i].title;
+
+	if (i < count - 1) {
+		caseCount.textContent += ' and ';
+	}
 }
+
+// The while loop builds each case study
 
 var i = 0;
 

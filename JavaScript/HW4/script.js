@@ -13,21 +13,43 @@ var pageInfo = {
 var pageTitle = pageInfo.title;
 var caseStudyCount = pageInfo.caseStudyCount();
 
-console.log('The ' + pageTitle + ' page contains ' + caseStudyCount + ' case studies.');
-console.log('Page number: ' + pageInfo.pageNumber + ', published: ' + pageInfo.isPublished);
+var caseCount = document.getElementById('case-count');
+caseCount.textContent = 'The ' + pageTitle + ' page contains ' + caseStudyCount + ' case studies.';
+
+var footer = document.getElementById('footer');
+var publishStatus = 'Draft';
+
+if (pageInfo.isPublished) {
+	publishStatus = 'Published';
+}
+
+footer.textContent = 'Page ' + pageInfo.pageNumber + ' | ' + publishStatus;
 
 var header = document.getElementById('header');
 header.textContent = pageTitle;
 
 // constructor notation
-/*
+var blogPost = new Object();
 
-var pageInfo = new Object();
+blogPost.title = 'Homeschooling Web Design: No Experience Needed';		// string
+blogPost.year = 2025;													// number
+blogPost.isPublished = true;											// boolean
+blogPost.sections = [													// array
+	'From Desktop Apps to Web Apps',
+	'Why Start with Web Development?',
+	'What Exactly Are HTML, CSS, and JavaScript?'
+];
+blogPost.sectionCount = function () {									// function
+	return this.sections.length;
+};
 
-pageInfo.title = 'Case Studies';
-pageInfo.caseStudies = ['MapAuthority', 'Do it Best - Rebate Team']
+var postSummary = document.getElementById('post-summary');
 
-*/
+if (blogPost.isPublished) {
+	postSummary.textContent = 'From the blog: ' + blogPost.title + ' (Published in ' + blogPost.year + ' | ' + blogPost.sectionCount() + ' sections)';
+} else {
+	postSummary.textContent = 'From the blog: ' + blogPost.title + ' (Draft)';
+}
 
 // Updating an object
 pageInfo.title = 'Principled Software Solutions Case Studies';
@@ -41,5 +63,7 @@ var paragraph = document.getElementById('paragraph');
 pageInfo['description'] = 'This page details Principled Software Solutions case studies.';
 paragraph.textContent = pageInfo.description;
 
+// The paragraph keeps the description; the result of the delete is shown below it.
 delete pageInfo.description;
-paragraph.textContent = pageInfo.description;
+var deleteResult = document.getElementById('delete-result');
+deleteResult.textContent = 'After deleting it, pageInfo.description is ' + pageInfo.description;

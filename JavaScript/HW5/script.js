@@ -28,10 +28,19 @@ var pageInfo = {
 
 // Browser Object Model
 
-console.log('The current screen width is ' + window.screen.width);
+var screenWidth = window.screen.width;	// shown at the bottom of the page
 
-//window.open('https://principledsoftware.net');
-//window.alert('a special message from principledsoftware.net');
+// window.open runs when the "Visit principledsoftware.net" button is clicked
+var visitButton = document.getElementById('visit');
+visitButton.onclick = function () {
+	window.open('https://principledsoftware.net');
+};
+
+// window.alert runs when the "Show a special message" button is clicked
+var messageButton = document.getElementById('special-message');
+messageButton.onclick = function () {
+	window.alert('a special message from principledsoftware.net');
+};
 
 // Document Object Model
 var pageBreak = '<br><br>';
@@ -105,3 +114,6 @@ div.innerHTML += pageBreak + 'Featured case study: ' + pageInfo.caseStudies[rand
 var today = new Date();
 
 div.innerHTML += pageBreak + 'Copyright ' + today.getFullYear();
+
+// Browser Object Model (screen width from the top of the file)
+div.innerHTML += pageBreak + 'You are viewing this page on a screen that is ' + screenWidth + ' pixels wide.';

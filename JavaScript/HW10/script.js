@@ -19,6 +19,8 @@ function validateFirstName() {
 function validateEmail(e) {
 	if (!emailInput.value.includes('@')) {
 		errorElement.innerHTML += '<br>Email field must contain a valid email';
+	} else {
+		window.alert('Thanks for reaching out, ' + firstNameInput.value + '!');
 	}
 	e.preventDefault();
 }
