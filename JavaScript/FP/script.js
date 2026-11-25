@@ -1,19 +1,8 @@
 /* =========================================================
    JavaScript Final Project
-   A summation of Homework 1 through Homework 10.
+   A summation of Homework 2 through Homework 10.
    Each block below is labeled with the homework it came from.
    ========================================================= */
-
-
-// =========================================================
-// HW1: Hello World
-// =========================================================
-
-// Originally: document.write('Hello World!');
-// In one combined page, document.write would print at the bottom of the
-// page (where the script tag is), so the text goes into an element instead.
-var hello = document.getElementById('hello');
-hello.textContent = 'Hello World!';
 
 
 // =========================================================
@@ -32,7 +21,7 @@ if (hourNow > 18) {					// > is a Comparison Operator, everything inside the ( )
 	greeting = 'Good evening,';
 } else if (hourNow > 12) {
 	greeting = 'Good afternoon,';
-} else if (hourNow > 0) {
+} else if (hourNow >= 5 && hourNow <= 12) {	// && is a Logical Operator, too early (before 5am) for a good morning
 	greeting = 'Good morning,';
 } else {
 	greeting = 'Hello,';
@@ -108,7 +97,8 @@ var area = (function() {
 	return width * height;
 }());
 
-console.log('The area of my house is ' + area + 'sq ft');
+var areaElement = document.getElementById('area');
+areaElement.textContent = 'The area of my house is ' + area + ' sq ft';
 
 
 // =========================================================
@@ -156,20 +146,38 @@ var div = document.getElementById('case-div');
 var pageTitle = pageInfo.title;
 var caseStudyCount = pageInfo.caseStudyCount();
 
-console.log('The ' + pageTitle + ' page contains ' + caseStudyCount + ' case studies.');
-console.log('Page number: ' + pageInfo.pageNumber + ', published: ' + pageInfo.isPublished);
+var caseCount = document.getElementById('case-count');
+caseCount.textContent = 'The ' + pageTitle + ' page contains ' + caseStudyCount + ' case studies';
+// (pageNumber and isPublished are shown in the footer at the bottom of this file)
 
 header.textContent = pageTitle;
 
 // constructor notation
-/*
+// Describes the blog post further down the page.
+var blogPost = new Object();
 
-var pageInfo = new Object();
+blogPost.title = 'Homeschooling Web Design: No Experience Needed';		// string
+blogPost.year = 2025;													// number
+blogPost.isPublished = true;											// boolean
+blogPost.sections = [													// array
+	'From Desktop Apps to Web Apps',
+	'Why Start with Web Development?',
+	'What Exactly Are HTML, CSS, and JavaScript?'
+];
+blogPost.sectionCount = function () {									// function
+	return this.sections.length;
+};
 
-pageInfo.title = 'Case Studies';
-pageInfo.caseStudies = ['MapAuthority', 'Do it Best - Rebate Team']
+var blogTitle = document.getElementById('blog-title');
+var postSummary = document.getElementById('post-summary');
 
-*/
+blogTitle.textContent = blogPost.title;
+
+if (blogPost.isPublished) {
+	postSummary.textContent = 'Published in ' + blogPost.year + ' | ' + blogPost.sectionCount() + ' sections';
+} else {
+	postSummary.textContent = 'Draft';
+}
 
 // Updating an object
 pageInfo.title = 'Principled Software Solutions Case Studies';
@@ -191,10 +199,15 @@ paragraph.textContent = pageInfo.description;
 
 // Browser Object Model
 
-console.log('The current screen width is ' + window.screen.width);
+greetingElement.innerHTML += '<br>You are viewing this page on a screen that is ' + window.screen.width + ' pixels wide.';
 
-//window.open('https://principledsoftware.net');
-//window.alert('a special message from principledsoftware.net');
+// window.open runs when the "Visit principledsoftware.net" button is clicked
+var visitButton = document.getElementById('visit');
+visitButton.onclick = function () {
+	window.open('https://principledsoftware.net');
+};
+
+// window.alert runs when the contact form has a valid email (see validateEmail in HW10)
 
 // Global Objects
 
@@ -209,9 +222,18 @@ header.textContent = pageTitle.toUpperCase();
 
 var count = pageInfo.caseStudyCount();
 
+// The for loop lists the case study titles after the count from HW4
+caseCount.textContent += ': ';
+
 for (var i = 0; i < count; i++) {
-	//buildCaseStudy(i);
+	caseCount.textContent += pageInfo.caseStudies[i].title;
+
+	if (i < count - 1) {
+		caseCount.textContent += ' and ';
+	}
 }
+
+// The while loop builds each case study
 
 var i = 0;
 
@@ -364,26 +386,24 @@ switch (day) {
 // HW4 (continued): Deleting a property
 // =========================================================
 
-// In HW4 the paragraph showed "undefined" after the delete.
-// The result now goes to the console so the Case Studies paragraph keeps its text.
+// This runs last so the Case Studies paragraph keeps its text.
 delete pageInfo.description;
-console.log('After delete, pageInfo.description is ' + pageInfo.description);
+div.innerHTML += pageBreak + 'After deleting it, pageInfo.description is ' + pageInfo.description;
 
 
 // =========================================================
 // HW8: Accessing Elements and Traversing the DOM
 // =========================================================
 
+// Post info: counts paragraphs and list items, and names the first section
+var postInfo = document.getElementById('post-info');
+
 var section1 = document.getElementById('s1');
-console.log(section1);
-
 var paragraphs = document.getElementsByClassName('paragraph');
-console.log(paragraphs);
-console.log(paragraphs[0]);
-
 var listItems = document.getElementsByTagName('li');
-console.log(listItems);
-console.log(listItems[0]);
+
+postInfo.innerHTML = 'This post has ' + paragraphs.length + ' paragraphs and '
+	+ listItems.length + ' list items. It starts with "' + section1.textContent + '"';
 
 var ulListItem = document.querySelector('ul>li');
 console.log(ulListItem);
@@ -425,12 +445,17 @@ list.removeChild(firstItem);
 var blogHeader = document.querySelector('h2');
 if (blogHeader.hasAttribute('class')) {
 	var attr = blogHeader.getAttribute('class');
-	console.log('Header attribute is ' + attr);
 
 	blogHeader.className = 'header-color-red';
+
+	// Hovering over the heading shows its original class
+	blogHeader.title = 'Original class: ' + attr + '. Click to remove the class.';
 }
 
-//blogHeader.removeAttribute('class');
+// Clicking the red heading removes its class, which turns it back to black
+blogHeader.onclick = function () {
+	blogHeader.removeAttribute('class');
+};
 
 
 // =========================================================
@@ -458,6 +483,8 @@ function validateFirstName() {
 function validateEmail(e) {
 	if (!emailInput.value.includes('@')) {
 		errorElement.innerHTML += '<br>Email field must contain a valid email';
+	} else {
+		window.alert('Thanks for reaching out, ' + firstNameInput.value + '!');	// HW5: window.alert
 	}
 	e.preventDefault();
 }
@@ -490,8 +517,14 @@ messageInput.addEventListener('blur', function () {
 
 
 // =========================================================
-// HW5 (continued): Date Object (footer)
+// Footer: HW4 pageInfo.pageNumber and isPublished, HW5 Date Object
 // =========================================================
 
 var footer = document.getElementById('footer');
-footer.textContent = 'Copyright ' + today.getFullYear();
+var publishStatus = 'Draft';
+
+if (pageInfo.isPublished) {
+	publishStatus = 'Published';
+}
+
+footer.textContent = 'Page ' + pageInfo.pageNumber + ' | ' + publishStatus + ' | Copyright ' + today.getFullYear();
