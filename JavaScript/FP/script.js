@@ -1,8 +1,10 @@
 /* =========================================================
    JavaScript Final Project
-   A summation of Homework 2 through Homework 10.
+   A summation of Homework 2 through Homework 10, built into the
+   Principled Software Solutions website.
    The file has nine sections, one per homework, in order.
-   Each section starts with that homework's requirements.
+   Each section starts with that homework's requirements and
+   the pages that use its code.
    ========================================================= */
 
 
@@ -17,9 +19,10 @@
    A statement with one or more arithmetic operators
    A statement with one or more string operators
    An array variable reassignment
-   ========================================================= */
 
-var greetingElement = document.getElementById('greeting');
+   Used on:
+   - Home: the hero greeting and the Do it Best card highlight
+   ========================================================= */
 
 // Variables
 var today = new Date();
@@ -29,38 +32,31 @@ var displayGreeting = true;			// Boolean variable
 
 // Comparison and Logical Operators
 if (hourNow > 18) {					// > is a Comparison Operator
-	greeting = 'Good evening,';
+	greeting = 'Good evening';
 } else if (hourNow > 12) {
-	greeting = 'Good afternoon,';
+	greeting = 'Good afternoon';
 } else if (hourNow >= 5 && hourNow <= 12) {	// && is a Logical Operator
-	greeting = 'Good morning,';
+	greeting = 'Good morning';
 } else {
-	greeting = 'Hello,';
+	greeting = 'Hello';
 }
 
 if (displayGreeting) {
-	greetingElement.innerHTML += greeting;
+	var greetingElement = document.getElementById('greeting');
+	greetingElement.textContent = greeting + ', and welcome';
 }
 
 // Arithmetic and String Operators
-var displayWeather = true;
-var degreesCelsius = 27;
-var degreesFarenheit = degreesCelsius * (9/5) + 32; // * and / are Arithmetic Operators
+var plannedWeeks = 52;
+var actualWeeks = 34;
+var weeksAhead = plannedWeeks - actualWeeks;	// - is an Arithmetic Operator
 
-if (displayWeather) {
-	greetingElement.innerHTML += '<br>It is currently ' + degreesFarenheit + ' degrees Fahrenheit.'; // + is a String Operator
-}
+var dibHighlight = document.getElementById('dib-highlight');
+dibHighlight.textContent = 'Point of sale files delivered ' + weeksAhead + ' weeks ahead of plan';	// + is a String Operator
 
 // Arrays
-var skyConditions = ['Sunny', 'Rainy', 'Cloudy']; // Array variable
-
-greetingElement.innerHTML += '<br>Today it is ' + skyConditions[0];
-greetingElement.innerHTML += '<br>Tomorrow it will be ' + skyConditions[1];
-greetingElement.innerHTML += '<br>Next week it will be ' + skyConditions[2];
-
-skyConditions[2] = 'Snowy';	// Array variable reassignment
-
-greetingElement.innerHTML += '<br>The following week it will be ' + skyConditions[2];
+var trades = ['Software developer', 'Cloud architect', 'Teacher'];	// Array variable
+trades[2] = 'Technical educator';	// Array variable reassignment
 
 
 /* =========================================================
@@ -68,52 +64,33 @@ greetingElement.innerHTML += '<br>The following week it will be ' + skyCondition
    A function with no parameters
    A function with one or more parameters
    An IIFE (Immediately Invoked Function Expression)
+
+   Used on:
+   - Home: the trades under the hero and the years in business in About
    ========================================================= */
 
-// Functions with No Parameters
-var message = 'A Day at the Studio...';
-
-function updateHeader() {
-	var header = document.getElementById('studio-header');
-	header.textContent = message;
+// Function with No Parameters
+function showTrades() {
+	var heroTrades = document.getElementById('hero-trades');
+	heroTrades.textContent = trades[0] + ' · ' + trades[1] + ' · ' + trades[2];
 }
 
-updateHeader();
+showTrades();
 
-var paragraphMessage = '"Come on guys!" yelled the exasperated director of the CBA evening news report, "We need more emotion in that! We\'re talking about explosions and car chases here, not bean counting! Alright, back from commercials in five... "And that is the sad ending of the crime of the century. Now, to Ms. Tonnerre with the evening\'s forecast:...';
-
-function updateParagraph() {
-	var paragraph = document.getElementById ('studio-paragraph');
-	paragraph.textContent = paragraphMessage;
+// Function with Parameters
+function setText(elementId, text) {
+	var element = document.getElementById(elementId);
+	element.textContent = text;
 }
-
-updateParagraph();
-
-// Function with a Parameter
-function calculateFarenheit (degreesCelsius) {
-	return degreesCelsius * (9/5) + 32;
-}
-
-var degreesCelsius = 27;
-
-var degreesFarenheit = calculateFarenheit(degreesCelsius);
-
-function updateTemp() {
-	var temp = document.getElementById('temp');
-	temp.textContent = degreesFarenheit + ' degrees';
-}
-
-updateTemp();
 
 // IIFE (Immediately Invoked Function Expression)
-var area = (function() {
-	var width = 30;
-	var height = 40;
-	return width * height;
+var yearsInBusiness = (function () {
+	var foundedYear = 2021;
+	var currentYear = new Date().getFullYear();
+	return currentYear - foundedYear;
 }());
 
-var areaElement = document.getElementById('area');
-areaElement.textContent = 'The area of my house is ' + area + ' sq ft';
+setText('years-in-business', 'Serving clients since 2021: ' + yearsInBusiness + ' years and counting.');
 
 
 /* =========================================================
@@ -132,78 +109,73 @@ areaElement.textContent = 'The area of my house is ' + area + ' sq ft';
    - A function
    The removal of a property on an object
    The updating of the value of a property on an object
+
+   Used on:
+   - Do it Best case study: the client name, project list, result card, and mainframe status
+   - Homeschooling Web Design article: the published year and section count
    ========================================================= */
 
-// Literal Notation (HW5 replaces caseStudies with an array of case study objects)
-var pageInfo = {
-	title: 'Case Studies',											// string
-	description: 'This page details different case studies for Principled Software Solutions.',
-	pageNumber: 1,													// number
-	isPublished: true,												// boolean
-	caseStudies: ['MapAuthority', 'Do it Best - Rebate Team'],		// array
-	caseStudyCount: function () {									// function
-		return this.caseStudies.length;
+// Literal Notation (HW5 adds the results for each project)
+var caseStudy = {
+	client: 'Do it Best',													// string
+	satisfaction: 10,														// number
+	onBudget: true,															// boolean
+	hadCriticalRollbacks: false,
+	mainframeStatus: 'Running',
+	draftNote: 'Internal draft note, not for the public page',
+	projects: [																// array
+		'Point of sale files',
+		'Bin and price tickets',
+		'Point of sale price change files',
+		'Vendor promotions'
+	],
+	projectCount: function () {												// function
+		return this.projects.length;
 	}
 };
 
-var pageBreak = '<br><br>';
-var header = document.getElementById('case-header');
-var paragraph = document.getElementById('case-paragraph');
-var div = document.getElementById('case-div');
-
 // Accessing the Object's Properties and Method
-var pageTitle = pageInfo.title;
-var caseStudyCount = pageInfo.caseStudyCount();
+setText('case-eyebrow', caseStudy.client + ' · Mainframe modernization');
+setText('project-list', 'The ' + caseStudy.projectCount() + ' projects: '
+	+ caseStudy.projects[0] + ', ' + caseStudy.projects[1] + ', '
+	+ caseStudy.projects[2] + ', and ' + caseStudy.projects[3] + '.');
 
-var caseCount = document.getElementById('case-count');
-caseCount.textContent = 'The ' + pageTitle + ' page contains ' + caseStudyCount + ' case studies';
-
-var footer = document.getElementById('footer');
-var publishStatus = 'Draft';
-
-if (pageInfo.isPublished) {
-	publishStatus = 'Published';
+if (caseStudy.onBudget) {
+	setText('case-result-foot', 'Delivered on budget and on schedule');
+} else {
+	setText('case-result-foot', 'Delivered on schedule');
 }
-
-footer.textContent = 'Page ' + pageInfo.pageNumber + ' | ' + publishStatus;
 
 // Constructor Notation
 var blogPost = new Object();
 
 blogPost.title = 'Homeschooling Web Design: No Experience Needed';		// string
+blogPost.subtitle = 'Website Development: The Perfect Introduction to Technology';
+blogPost.category = 'Computer science';
 blogPost.year = 2025;													// number
 blogPost.isPublished = true;											// boolean
 blogPost.sections = [													// array
 	'From Desktop Apps to Web Apps',
 	'Why Start with Web Development?',
-	'What Exactly Are HTML, CSS, and JavaScript?'
+	'What Exactly Are HTML, CSS, and JavaScript?',
+	'Getting Started: Your Path Forward'
 ];
 blogPost.sectionCount = function () {									// function
 	return this.sections.length;
 };
 
-var blogTitle = document.getElementById('blog-title');
-var postSummary = document.getElementById('post-summary');
-
-blogTitle.textContent = blogPost.title;
-
 if (blogPost.isPublished) {
-	postSummary.textContent = 'Published in ' + blogPost.year + ' | ' + blogPost.sectionCount() + ' sections';
+	setText('article-summary', 'Published in ' + blogPost.year + ' · ' + blogPost.sectionCount() + ' sections');
 } else {
-	postSummary.textContent = 'Draft';
+	setText('article-summary', 'Draft');
 }
 
-// Updating a Property
-pageInfo.title = 'Principled Software Solutions Case Studies';
-header.textContent = pageInfo.title;
+// Updating a Property (the mainframe was powered down on September 30, 2026)
+caseStudy.mainframeStatus = 'Powered down';
+setText('mainframe-status', 'Mainframe status: ' + caseStudy.mainframeStatus);
 
-pageInfo['description'] = 'This page details Principled Software Solutions case studies.';
-paragraph.textContent = pageInfo.description;
-
-// Removing a Property
-delete pageInfo.description;
-var deleteResult = document.getElementById('delete-result');
-deleteResult.textContent = 'After deleting it, pageInfo.description is ' + pageInfo.description;
+// Removing a Property (internal notes don't belong on the public page)
+delete caseStudy.draftNote;
 
 
 /* =========================================================
@@ -218,68 +190,99 @@ deleteResult.textContent = 'After deleting it, pageInfo.description is ' + pageI
    Calls to two or more methods on the Global Number Object
    Calls to two or more methods on the Global Math Object
    Calls to two or more methods on the Global Date Object
+
+   Used on:
+   - Do it Best case study: the metric cards, satisfaction score, and project range
+   - Homeschooling Web Design article: the Share on LinkedIn button
+   - Contact: the email link
+   - Every page: the PSS brand mark and the footer year
    ========================================================= */
 
 // Object Within an Array Within an Object
-pageInfo.caseStudies = [
+caseStudy.results = [
 	{
-		title: 'MapAuthority',											// string
-		description: 'I partnered with Redesigned Retail to embark on a two year project to build a website designed to allow suppliers to monitor and enforce Amazon pricing among their retailers. As the sole developer, I built the entire site from the ground up, including setting up the full end-to-end cloud architecture. The result was a robust, scalable solution that met the client\'s needs and exceeded their expectations.',
-		quote: '"Matt delivered an exceptional product that exceeded our expectations. His ability to bridge the gap between stakeholders like myself and the complexities of technology is truly unparalleled." - Kyle H., Owner of Redesigned Retail and MapAuthority',
-		hasQuote: true,													// boolean
-		durationMonths: 24,												// number
-		technologiesLearned: ['C#', '.NET Core', 'Vue 3']				// array
+		label: 'Projects 1 and 3 · Point of sale files',						// string
+		goal: 'Rebuild point of sale file generation in the cloud and validate the results.',
+		detail: 'New data pipelines generated point of sale files for members. The team compared the new output with mainframe files, investigated differences, and documented approved changes before rollout.',
+		proofNote: 'Completed within the agreed fixed cost and schedule.',
+		hasResults: true,														// boolean
+		weeks: 34,																// number
+		plannedWeeks: 52,
+		plannedDevelopers: 4,
+		changeOrders: 1,
+		onBudget: true,
+		developers: ['Steve Finn', 'Scott Stevens']							// array
 	},
 	{
-		title: 'Do it Best - Rebate Team',
-		description: 'The Rebate Team was one of the largest and most collaborative development teams at Do it Best, consisting of eight developers (myself included), a UI/UX engineer, a business analyst, and finance stakeholders. Over the course of six months, we worked closely with the finance team to design and develop a robust application for calculating and managing member store rebates. The application was successfully delivered on time and within budget, meeting all stakeholder expectations. Additionally, the Rebate Team was recognized for its exceptional collaboration and performance, earning the highest developer satisfaction rating among all teams at Do it Best. This experience not only showcased my ability to work effectively within a large, cross-functional team but also reinforced the importance of aligning technical solutions with business needs to drive impactful results.',
-		hasQuote: false,
-		durationMonths: 6,
-		technologiesLearned: ['C#', '.NET Core', 'Aurelia', 'MSSQL']
+		label: 'Project 2 · Bin and price tickets',
+		goal: 'Replace a mainframe request process with a distributed service.',
+		detail: 'Requests from business applications moved through a shared API and processing service, with generated documents and request history made available to the teams who fulfill them.',
+		proofNote: 'Completed by the agreed end date and within the fixed project cost.',
+		hasResults: true,
+		weeks: 28,
+		plannedDevelopers: 4,
+		changeOrders: 0,
+		onBudget: true,
+		developers: ['Ian Barthel']
+	},
+	{
+		label: 'Project 4 · Vendor promotions',
+		goal: 'Move vendor promotion services off the mainframe.',
+		detail: 'The scope covered assigning vendor promotion IDs, sourcing item details from distributed data, and removing mainframe update services.',
+		hasResults: false,
+		developers: ['Zach Cronin']
 	}
 ];
 
-var globalObjects = document.getElementById('global-objects');
+var posFiles = caseStudy.results[0];
+var tickets = caseStudy.results[1];
 
-// Document Object Model (displays a random featured case study; HW6 displays all of them)
-var randomIndex = Math.floor(Math.random() * pageInfo.caseStudyCount());
-var featured = pageInfo.caseStudies[randomIndex];
+// Document Object Model
+var metricPos = document.getElementById('metric-pos');
+metricPos.innerHTML = '<span class="case-metric-label">' + posFiles.label + '</span>'
+	+ '<strong>' + posFiles.weeks + ' weeks</strong>'
+	+ '<p>Delivered with ' + posFiles.developers.length + ' developers, against an initial plan of '
+	+ posFiles.plannedWeeks + ' weeks and ' + posFiles.plannedDevelopers + ' developers.</p>';
 
-globalObjects.innerHTML = 'Featured case study: ' + featured.title
-	+ '<br>Project length: ' + featured.durationMonths + ' months'
-	+ '<br>Has a client quote: ' + featured.hasQuote
-	+ '<br>Technologies learned: ' + featured.technologiesLearned;
-
-// Global Math Object
-var pi = Math.PI;
-
-globalObjects.innerHTML += pageBreak + pi;
-globalObjects.innerHTML += pageBreak + 'Pi rounded: ' + Math.round(pi);
+var metricTickets = document.getElementById('metric-tickets');
+metricTickets.innerHTML = '<span class="case-metric-label">' + tickets.label + '</span>'
+	+ '<strong>' + tickets.weeks + ' weeks</strong>'
+	+ '<p>Delivered with ' + tickets.developers.length + ' developer, against an initial estimate of '
+	+ tickets.plannedDevelopers + ' developers.</p>';
 
 // Global String Object
-header.textContent = pageInfo.title.toUpperCase();
-globalObjects.innerHTML += pageBreak + pageInfo.title.toLowerCase();
+var initials = 'pss';
+setText('brand-mark-header', initials.toUpperCase());
+setText('brand-mark-footer', initials.toUpperCase());
+
+var email = 'Matt@PrincipledSoftware.net'.toLowerCase();	// email addresses are shown in lowercase
+var contactEmail = document.getElementById('contact-email');
+contactEmail.textContent = email;
+contactEmail.href = 'mailto:' + email;
 
 // Global Number Object
-var number = 10.2366;
+var percentFaster = (posFiles.plannedWeeks - posFiles.weeks) / posFiles.plannedWeeks * 100;
+metricPos.innerHTML += '<p class="case-metric-extra">' + percentFaster.toFixed(0) + '% faster than planned</p>';
 
-globalObjects.innerHTML += pageBreak + number;
-globalObjects.innerHTML += pageBreak + number.toFixed(2);
-globalObjects.innerHTML += pageBreak + number.toPrecision(3);
-globalObjects.innerHTML += pageBreak + number.toString() + ' (as a string)';
+var satisfaction = document.getElementById('case-satisfaction');
+satisfaction.innerHTML = caseStudy.satisfaction.toString() + '<span>/10</span>';
+
+// Global Math Object
+var longestProject = Math.max(posFiles.weeks, tickets.weeks);
+var shortestProject = Math.min(posFiles.weeks, tickets.weeks);
+setText('metric-range', 'Projects with delivery results took between ' + shortestProject + ' and ' + longestProject + ' weeks.');
 
 // Global Date Object
-var today = new Date();
+var shutdownDate = new Date(2026, 8, 30);	// months start at 0, so 8 is September
+var millisecondsPerDay = 1000 * 60 * 60 * 24;
+var daysSinceShutdown = Math.floor((today.getTime() - shutdownDate.getTime()) / millisecondsPerDay);
 
-globalObjects.innerHTML += pageBreak + 'Page loaded on ' + today.toDateString();
-footer.textContent += ' | Copyright ' + today.getFullYear();
+setText('current-year', today.getFullYear());
 
 // Browser Object Model (window.alert is used in validateEmail in HW10)
-greetingElement.innerHTML += '<br>You are viewing this page on a screen that is ' + window.screen.width + ' pixels wide.';
-
-var visitButton = document.getElementById('visit');
-visitButton.onclick = function () {
-	window.open('https://principledsoftware.net');
+var shareButton = document.getElementById('share-article');
+shareButton.onclick = function () {
+	window.open('https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fprincipledsoftware.net%2Fblog%2Fhomeschooling-web-design.html');
 };
 
 
@@ -288,51 +291,72 @@ visitButton.onclick = function () {
    A for loop that iterates over an array
    A while loop that iterates over an array
    A do while loop that iterates over an array
+
+   Used on:
+   - Homeschooling Web Design article: the table of contents (for loop)
+   - Do it Best case study: the project timeline (while loop) and its developers (do while loop)
    ========================================================= */
 
-var count = pageInfo.caseStudyCount();
+// For Loop (builds the article's table of contents from blogPost.sections)
+var articleToc = document.getElementById('article-toc');
 
-// For Loop (adds the titles to the case study count from HW4)
-caseCount.textContent += ': ';
-
-for (var i = 0; i < count; i++) {
-	caseCount.textContent += pageInfo.caseStudies[i].title;
-
-	if (i < count - 1) {
-		caseCount.textContent += ' and ';
-	}
+for (var i = 0; i < blogPost.sections.length; i++) {
+	articleToc.innerHTML += '<li><a href="#section-' + (i + 1) + '">' + blogPost.sections[i] + '</a></li>';
 }
 
-// While Loop
+// While Loop (builds a timeline entry for each project)
+var projectTimeline = document.getElementById('project-timeline');
 var i = 0;
 
-while (i < count) {
-	buildCaseStudy(i);
+while (i < caseStudy.results.length) {
+	buildTimelineEntry(caseStudy.results[i]);
 	i++;
 }
 
-function buildCaseStudy(index) {
-	div.innerHTML += pageBreak + pageInfo.caseStudies[index].title;
-	div.innerHTML += pageBreak + pageInfo.caseStudies[index].description;
+function buildTimelineEntry(result) {
+	var entry = '<article class="timeline-entry">'
+		+ '<div class="timeline-marker timeline-marker-hidden" aria-hidden="true"></div>'
+		+ '<div class="timeline-content">'
+		+ '<p class="timeline-kicker">' + result.label + '</p>'
+		+ '<h3>' + result.goal + '</h3>'
+		+ '<p>' + result.detail + '</p>';
 
-	if (pageInfo.caseStudies[index].hasQuote == true) {
-		div.innerHTML += pageBreak + pageInfo.caseStudies[index].quote;
+	if (result.hasResults) {
+		var developerWord = 'developers';
+		if (result.developers.length == 1) {
+			developerWord = 'developer';
+		}
+
+		var changeOrderWord = 'change orders';
+		if (result.changeOrders == 1) {
+			changeOrderWord = 'change order';
+		}
+
+		entry += '<div class="timeline-proof">'
+			+ '<strong>' + result.weeks + ' weeks · ' + result.developers.length + ' ' + developerWord
+			+ ' · ' + result.changeOrders + ' ' + changeOrderWord + '</strong>'
+			+ '<span>' + result.proofNote + '</span>'
+			+ '</div>';
 	}
 
-	div.innerHTML += pageBreak + 'Project length: ' + pageInfo.caseStudies[index].durationMonths + ' months';
-
-	div.innerHTML += pageBreak
-	+ 'Technologies learned: ';
-
-	// Do While Loop
-	var i = 0;
+	// Do While Loop (lists each developer on the project)
+	var developerList = '';
+	var d = 0;
 	do {
-		div.innerHTML
-		+= pageInfo.caseStudies[index].technologiesLearned[i]
-		+ ', ';
+		developerList += result.developers[d];
 
-		i++;
-	} while (i < pageInfo.caseStudies[index].technologiesLearned.length)
+		if (d < result.developers.length - 1) {
+			developerList += ' and ';
+		}
+
+		d++;
+	} while (d < result.developers.length)
+
+	entry += '<p class="timeline-team">Developed by ' + developerList + '</p>'
+		+ '</div>'
+		+ '</article>';
+
+	projectTimeline.innerHTML += entry;
 }
 
 
@@ -353,83 +377,95 @@ function buildCaseStudy(index) {
    - !
    An if else statement
    A switch statement
+
+   Used on:
+   - Do it Best case study: the delivery scorecard, cost control card, and shutdown status
+   - Contact: the day of the week greeting (switch statement)
    ========================================================= */
 
+var scorecard = document.getElementById('scorecard');
+
+function addScore(text) {
+	scorecard.innerHTML += '<li>' + text + '</li>';
+}
+
 // Comparison Operators
-if (count == '2') {
-    div.innerHTML += pageBreak + 'Case study count is equal to 2';
+if (caseStudy.satisfaction == '10') {
+	addScore('A perfect 10 out of 10 from Do it Best\'s final stakeholder review');
 }
 
-if (count != '2') {
-    div.innerHTML += pageBreak + 'Case study count is not equal to 2';
+if (posFiles.developers.length !== posFiles.plannedDevelopers) {
+	addScore('Point of sale files delivered with ' + posFiles.developers.length + ' developers instead of ' + posFiles.plannedDevelopers);
 }
 
-if (count === '2') {
-    div.innerHTML += pageBreak + 'Case study count is strict equal to 2';
+if (tickets.plannedDevelopers > tickets.developers.length) {
+	addScore('Bin and price tickets needed ' + (tickets.plannedDevelopers - tickets.developers.length) + ' fewer developers than estimated');
 }
 
-if (count !== '2') {
-    div.innerHTML += pageBreak + 'Case study count is not strict equal to 2';
+if (tickets.weeks < posFiles.weeks) {
+	addScore('Bin and price tickets was the quickest delivery at ' + tickets.weeks + ' weeks');
 }
 
-if (count > 2) {
-    div.innerHTML += pageBreak + 'Case study count is greater than 2';
-}
-
-if (count < 2) {
-    div.innerHTML += pageBreak + 'Case study count is less than 2';
-}
-
-if (count >= '2') {
-    div.innerHTML += pageBreak + 'Case study count is greater than or equal to 2';
-}
-
-if (count <= '2') {
-    div.innerHTML += pageBreak + 'Case study count is less than or equal to 2';
+if (tickets.changeOrders === 0) {
+	addScore('Bin and price tickets finished with zero change orders');
 }
 
 // Logical Operators and an If Else Statement
-if (count !== '2' && count > 2) {
-    div.innerHTML += pageBreak + 'Case study is not strict equal to 2 and is greater than 2';
+if (posFiles.changeOrders != 0 && posFiles.changeOrders <= 1) {
+	addScore('Point of sale files needed just one change order, with no impact on cost or schedule');
+}
+
+if (!caseStudy.hadCriticalRollbacks) {
+	addScore('Zero critical rollbacks across all four projects');
+}
+
+var metricBudget = document.getElementById('metric-budget');
+
+if (!posFiles.onBudget || !tickets.onBudget) {
+	metricBudget.innerHTML = '<span class="case-metric-label">Projects 1, 2, and 3 · Cost control</span>'
+		+ '<strong>Over budget</strong>'
+		+ '<p>At least one project went over its fixed cost.</p>';
 } else {
-    div.innerHTML += pageBreak + 'Case study is strict equal to 2 and is less than or equal to 2';
+	metricBudget.innerHTML = '<span class="case-metric-label">Projects 1, 2, and 3 · Cost control</span>'
+		+ '<strong>On budget</strong>'
+		+ '<p>Projects 2 and 3 had no change orders. Project 1 had one, with no impact on cost or schedule.</p>';
 }
 
-if (count !== '2' || count > 2) {
-    div.innerHTML += pageBreak + 'Case study is not strict equal to 2 or is greater than 2';
+if (daysSinceShutdown >= 0) {
+	setText('shutdown-status', 'The mainframe has been powered down for ' + daysSinceShutdown + ' days.');
+} else {
+	setText('shutdown-status', 'The mainframe shutdown is ' + (0 - daysSinceShutdown) + ' days away.');
 }
 
-if (!(count === '2')) {
-    div.innerHTML += pageBreak + 'Case study is not strict equal to 2';
-}
-
-// Switch Statement
-var date = new Date();
-var day = date.getDay();
+// Switch Statement (greets visitors on the contact page by day of the week)
+var day = today.getDay();
+var dayName = '';
 
 switch (day) {
-    case 0:
-        div.innerHTML += pageBreak + 'Today is Sunday';
-        break;
-    case 1:
-        div.innerHTML += pageBreak + 'Today is Monday';
-        break;
-    case 2:
-        div.innerHTML += pageBreak + 'Today is Tuesday';
-        break;
-    case 3:
-        div.innerHTML += pageBreak + 'Today is Wednesday';
-        break;
-    case 4:
-        div.innerHTML += pageBreak + 'Today is Thursday';
-        break;
-    case 5:
-        div.innerHTML += pageBreak + 'Today is Friday';
-        break;
-    case 6:
-        div.innerHTML += pageBreak + 'Today is Saturday';
-        break;
+	case 0:
+		dayName = 'Sunday';
+		break;
+	case 1:
+		dayName = 'Monday';
+		break;
+	case 2:
+		dayName = 'Tuesday';
+		break;
+	case 3:
+		dayName = 'Wednesday';
+		break;
+	case 4:
+		dayName = 'Thursday';
+		break;
+	case 5:
+		dayName = 'Friday';
+		break;
+	case 6:
+		dayName = 'Saturday';
+		break;
 }
+
+setText('contact-day', 'Happy ' + dayName + '! The first step is simple');
 
 
 /* =========================================================
@@ -446,40 +482,36 @@ switch (day) {
    - lastElementChild
    - textContent
    - innerHTML
+
+   Used on:
+   - Homeschooling Web Design article: the post info, the eyebrow and subtitle around the title, and the table of contents tags
    ========================================================= */
 
 // DOM Methods
 var postInfo = document.getElementById('post-info');
-var section1 = document.getElementById('s1');
-var paragraphs = document.getElementsByClassName('paragraph');
-var listItems = document.getElementsByTagName('li');
-var ulListItem = document.querySelector('ul>li');
+var firstSection = document.getElementById('section-1');
+var articleContent = document.getElementsByClassName('article-content')[0];
+var paragraphs = articleContent.getElementsByTagName('p');
+var listItems = articleContent.getElementsByTagName('li');
+var articleTitle = document.querySelector('#homeschooling-web-design h1');
 
 // textContent and innerHTML
-postInfo.innerHTML = 'This post has ' + paragraphs.length + ' paragraphs and '
-	+ listItems.length + ' list items. It starts with "' + section1.textContent + '"';
+postInfo.innerHTML = 'This article has <strong>' + paragraphs.length + ' paragraphs</strong> and <strong>'
+	+ listItems.length + ' list items</strong>, starting with "' + firstSection.textContent + '".';
 
-// previousElementSibling and nextElementSibling
-var prevItem = ulListItem.previousElementSibling;
-var nextItem = ulListItem.nextElementSibling;
+// previousElementSibling and nextElementSibling (the eyebrow and deck around the title)
+var articleEyebrow = articleTitle.previousElementSibling;
+var articleDeck = articleTitle.nextElementSibling;
 
-if (prevItem == null) {
-	ulListItem.innerHTML += ' (start here)';
-}
+articleEyebrow.innerHTML = '<span class="eyebrow-dot"></span> ' + blogPost.category;
+articleDeck.textContent = blogPost.subtitle;
 
-nextItem.innerHTML += ' (up next)';
+// firstElementChild and lastElementChild (tags on the table of contents)
+var firstTocItem = articleToc.firstElementChild;
+var lastTocItem = articleToc.lastElementChild;
 
-// firstElementChild and lastElementChild
-var list = document.getElementsByTagName('ul')[1];
-var firstItem = list.firstElementChild;
-var lastItem = list.lastElementChild;
-firstItem.textContent = 'Updated text';
-lastItem.innerHTML = '<b>' + lastItem.textContent + '</b>';
-
-// Add space above each paragraph
-for (var i = 0; i < paragraphs.length; i++) {
-	paragraphs[i].innerHTML = pageBreak + paragraphs[i].textContent;
-}
+firstTocItem.innerHTML += ' <span class="toc-tag">Start here</span>';
+lastTocItem.innerHTML += ' <span class="toc-tag">Next steps</span>';
 
 
 /* =========================================================
@@ -492,35 +524,31 @@ for (var i = 0; i < paragraphs.length; i++) {
    - hasAttribute
    DOM element properties
    - className
+
+   Used on:
+   - Homeschooling Web Design article: the added idea and the arrows on external links
+   - Every page: removes the JavaScript notice at the top
    ========================================================= */
 
 // Adding Elements
-var list = document.getElementsByTagName('ul')[1];
-var newListItem = document.createElement('li');
-var newText = document.createTextNode('Create Video Games');
-newListItem.appendChild(newText);
-list.appendChild(newListItem);
+var ideasList = document.getElementById('ideas-list');
+var newIdea = document.createElement('li');
+var newIdeaText = document.createTextNode('Create video games to share with family and friends');
+newIdea.appendChild(newIdeaText);
+ideasList.appendChild(newIdea);
 
-// Removing Elements (removeChild returns the removed item, so the item
-// HW8 updated is added back to the end of the list instead of disappearing)
-var firstItem = list.firstElementChild;
-var removedItem = list.removeChild(firstItem);
-list.appendChild(removedItem);
+// Removing Elements (JavaScript is running, so the notice is no longer needed)
+var jsNotice = document.getElementById('js-notice');
+document.body.removeChild(jsNotice);
 
-// Attribute Nodes
-var blogHeader = document.querySelector('h2');
-if (blogHeader.hasAttribute('class')) {
-	var attr = blogHeader.getAttribute('class');
+// Attribute Nodes (links that open in a new tab get an arrow)
+var articleLinks = articleContent.getElementsByTagName('a');
 
-	blogHeader.className = 'header-color-red';
-
-	blogHeader.title = 'Original class: ' + attr + '. Click to remove the class.';
+for (var i = 0; i < articleLinks.length; i++) {
+	if (articleLinks[i].hasAttribute('target')) {
+		articleLinks[i].className = 'external-link';
+	}
 }
-
-// Clicking the heading removes its class
-blogHeader.onclick = function () {
-	blogHeader.removeAttribute('class');
-};
 
 
 /* =========================================================
@@ -530,8 +558,53 @@ blogHeader.onclick = function () {
    - onclick
    Event Listener without parameters
    Event Listener with parameters
+
+   Used on:
+   - Every page: the navigation links and the mobile menu button
+   - Contact: the contact form checks
    ========================================================= */
 
+// Navigation (links switch between the Home, Case Study, Article, and Contact views)
+var navigation = document.getElementById('primary-navigation');
+var menuToggle = document.getElementById('menu-toggle');
+
+function showView(viewId) {
+	var views = document.getElementsByClassName('view');
+
+	for (var i = 0; i < views.length; i++) {
+		views[i].className = 'view view-hidden';
+	}
+
+	document.getElementById(viewId).className = 'view';
+	navigation.className = 'primary-navigation';
+}
+
+function connectViewLinks(linkClass, viewId) {
+	var links = document.getElementsByClassName(linkClass);
+
+	for (var i = 0; i < links.length; i++) {
+		links[i].onclick = function () {
+			showView(viewId);
+		};
+	}
+}
+
+connectViewLinks('view-link-home', 'home');
+connectViewLinks('view-link-case-study', 'do-it-best');
+connectViewLinks('view-link-article', 'homeschooling-web-design');
+connectViewLinks('view-link-contact', 'contact');
+
+showView('home');
+
+menuToggle.onclick = function () {
+	if (navigation.className === 'primary-navigation') {
+		navigation.className = 'primary-navigation is-open';
+	} else {
+		navigation.className = 'primary-navigation';
+	}
+};
+
+// Contact Form
 var firstNameInput, lastNameInput, emailInput,
 	messageInput, sendButton, errorElement;
 
@@ -584,3 +657,5 @@ messageInput.addEventListener('blur', function () {
 	var minLength = 5;
 	validateMessage(minLength);
 }, false);
+
+ 
